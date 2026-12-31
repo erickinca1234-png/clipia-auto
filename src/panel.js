@@ -23,7 +23,7 @@ export function escribirPanel(estado, canales) {
 <link rel="stylesheet" href="estilo.css"><style>nav a.item{text-decoration:none}html{scroll-behavior:smooth}</style></head><body>
 <div id="app"><nav><div class="brandmark" style="padding:0 12px 18px"><span class="dot"></span> ClipIA</div>
 <a class="item" href="#au-canales">📺 Canales</a><a class="item" href="#au-opciones">◧ Opciones</a><a class="item" href="#au-calendario">📅 Calendario</a></nav>
-<main><div class="head"><div><h2>Clips automáticos</h2><p class="muted" style="margin:4px 0 0;font-size:14px">De tus canales a tu YouTube, sin tocar nada.</p></div></div><div id="pantalla"></div></main></div>
+<main><div class="head"><div><h2>Clips automáticos</h2><p class="muted" style="margin:4px 0 0;font-size:14px">De tus canales a tu YouTube, sin tocar nada.</p></div></div><div id="pantalla"></div><footer class="muted" style="font-size:13px">ClipIA convierte videos largos en clips verticales con subtítulos y los programa en el canal de YouTube que su dueño conecta. <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de servicio</a></footer></main></div>
 <script src="automatico.js"></script><script>
 const D=${datos};
 ClipIAAutomatico.pintar(document.getElementById("pantalla"),D,{guardar(que,v){
