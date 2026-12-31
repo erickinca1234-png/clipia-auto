@@ -1,0 +1,9 @@
+Clasificadores Haar de OpenCV, incluidos aqui a proposito.
+
+Las ruedas de opencv-python 5.0.0.93 se publican con la carpeta cv2/data VACIA
+(bug abierto: github.com/opencv/opencv-python/issues/1244), asi que el
+seguimiento de cara dejaba de funcionar al actualizar OpenCV. Trayendo los
+archivos con el proyecto, funciona con cualquier version.
+
+Origen: repositorio OpenCV, carpeta data/haarcascades
+Licencia: Apache 2.0 (OpenCV)

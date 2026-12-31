@@ -1,0 +1,43 @@
+name: Agregar o quitar canales
+description: Pega los canales de los que quieres sacar clips
+title: Canales
+body:
+  - type: textarea
+    id: canales
+    attributes:
+      label: Canales
+      description: Uno por línea. Sirve @canal o el enlace.
+      placeholder: |
+        @canal1
+        @canal2
+    validations:
+      required: true
+  - type: dropdown
+    id: permiso
+    attributes:
+      label: Permiso
+      options:
+        - es mi canal
+        - el dueño me dio permiso
+        - solo videos Creative Commons
+    validations:
+      required: true
+  - type: dropdown
+    id: videos
+    attributes:
+      label: Videos
+      options:
+        - nuevos y virales
+        - solo los nuevos
+        - solo los más virales
+    validations:
+      required: true
+  - type: dropdown
+    id: accion
+    attributes:
+      label: Qué hacer
+      options:
+        - agregar
+        - quitar
+    validations:
+      required: true

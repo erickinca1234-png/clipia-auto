@@ -1,0 +1,8 @@
+trabajo/
+salida/
+.credenciales.json
+registro.txt
+*.nuevo
+node_modules/
+.env
+__pycache__/

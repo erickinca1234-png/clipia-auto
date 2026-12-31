@@ -1,0 +1,35 @@
+{
+  "motor": "github",
+  "zona": "America/Bogota",
+  "horarios": [
+    "12:00",
+    "17:30",
+    "20:30"
+  ],
+  "diasPorDelante": 7,
+  "clipsPorVideo": 3,
+  "videosPorEjecucion": 2,
+  "duracionClip": {
+    "min": 59,
+    "max": 60
+  },
+  "duracionVideo": {
+    "minMinutos": 3,
+    "maxMinutos": 90
+  },
+  "viralDesde": 1.5,
+  "formato": "seguimiento",
+  "subtitulos": true,
+  "subtitulosEstilo": "contorno",
+  "traducirAlEspanol": false,
+  "emojis": true,
+  "tituloEnPantalla": true,
+  "finalSuscribete": false,
+  "marcaDeAgua": "",
+  "modeloVoz": "small",
+  "hashtags": [
+    "shorts",
+    "viral"
+  ],
+  "darCredito": true
+}

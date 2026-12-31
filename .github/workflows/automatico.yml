@@ -1,0 +1,73 @@
+name: Clips automáticos
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: clipia
+  cancel-in-progress: false
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ver si hay trabajo
+        id: motor
+        run: node src/previo.js
+      - uses: actions/cache@v5
+        if: steps.motor.outputs.seguir == 'true'
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/pip
+            ~/.ollama/models
+          key: clipia-${{ hashFiles('requirements.txt', 'config.json') }}
+          restore-keys: clipia-
+      - name: Instalar herramientas
+        if: steps.motor.outputs.seguir == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-noto-color-emoji
+          python3 -m pip install --break-system-packages -q -U -r requirements.txt
+          if grep -q '"traducirAlEspanol": true' config.json; then python3 -m pip install --break-system-packages -q argostranslate || true; fi
+      - name: Encender la IA de los títulos
+        if: steps.motor.outputs.seguir == 'true'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 20); do curl -fs http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 1; done
+          ollama pull llama3.2:3b
+      - name: Buscar, cortar, titular y programar
+        if: steps.motor.outputs.seguir == 'true'
+        env:
+          YOUTUBE_CREDENCIALES: ${{ secrets.YOUTUBE_CREDENCIALES }}
+          OLLAMA_MODEL: llama3.2:3b
+        run: node src/motor.js
+      - name: Guardar clips que no se subieron
+        if: always() && steps.motor.outputs.seguir == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: clips-${{ github.run_number }}
+          path: salida/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Guardar el calendario
+        if: always() && steps.motor.outputs.seguir == 'true'
+        run: |
+          git config user.name "ClipIA Auto"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos docs CALENDARIO.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "Calendario al día"
+          git pull -q --rebase -X theirs
+          # por si se agregaron canales mientras trabajaba
+          node src/repintar.js
+          git add docs CALENDARIO.md
+          git diff --cached --quiet || git commit -qm "Calendario al día"
+          git push -q

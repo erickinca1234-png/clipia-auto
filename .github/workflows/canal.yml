@@ -1,0 +1,40 @@
+name: Guardar canales y opciones
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: canales
+jobs:
+  canales:
+    # Solo el dueño del repositorio: en uno público cualquiera puede abrir un issue.
+    if: github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'Canales') || startsWith(github.event.issue.title, 'Ajustes'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Guardar los canales
+        env:
+          CUERPO: ${{ github.event.issue.body }}
+          RESPUESTA: ${{ runner.temp }}/respuesta.txt
+        run: |
+          node src/canal.js
+          node src/repintar.js
+          git config user.name "ClipIA Auto"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canales.json config.json docs CALENDARIO.md
+          if ! git diff --cached --quiet; then
+            git commit -qm "Actualizar canales y opciones"
+            git pull -q --rebase -X theirs && git push -q
+          fi
+      - name: Responder y empezar a trabajar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMERO" --body-file "$RUNNER_TEMP/respuesta.txt"
+          gh issue close "$NUMERO"
+          gh workflow run automatico.yml
