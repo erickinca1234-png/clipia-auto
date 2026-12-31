@@ -546,7 +546,7 @@
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
-  "ultimaVuelta": "2026-12-31T20:47:50.033Z",
+  "ultimaVuelta": "2026-12-31T23:51:56.459Z",
   "avisos": [
     "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
   ],
@@ -580,6 +580,18 @@
       "intentos": 0,
       "motivo": "viral",
       "pedido": "2026-12-31T20:47:50.033Z"
+    },
+    {
+      "id": "t3H5DnhQivE",
+      "titulo": "20 MEN VS 1 ARTIST: YERIMUA 🇲🇽",
+      "canal": "lebriah",
+      "canalUrl": "https://www.youtube.com/@lebriah",
+      "permiso": "autorizado",
+      "drive": false,
+      "veces": 3,
+      "intentos": 0,
+      "motivo": "viral",
+      "pedido": "2026-12-31T23:51:56.458Z"
     }
   ],
   "proximos": [
@@ -591,8 +603,8 @@
       "veces": 6.1
     },
     {
-      "id": "t3H5DnhQivE",
-      "titulo": "20 MEN VS 1 ARTIST: YERIMUA 🇲🇽",
+      "id": "l3IPnwuMMU0",
+      "titulo": "ETERVIDOS VS 33 WOMEN ❤️",
       "canal": "lebriah",
       "tipo": "viral",
       "veces": 3
@@ -605,11 +617,11 @@
       "veces": 5
     },
     {
-      "id": "l3IPnwuMMU0",
-      "titulo": "ETERVIDOS VS 33 WOMEN ❤️",
+      "id": "mC6RNN-_BQY",
+      "titulo": "100 HOMBRES VS 100 MUJERES EN BUSCA EL AMOR",
       "canal": "lebriah",
       "tipo": "viral",
-      "veces": 3
+      "veces": 2.6
     },
     {
       "id": "aJ1f4C1vF-A",
@@ -619,8 +631,8 @@
       "veces": 4.9
     },
     {
-      "id": "mC6RNN-_BQY",
-      "titulo": "100 HOMBRES VS 100 MUJERES EN BUSCA EL AMOR",
+      "id": "auNp1LpGrLI",
+      "titulo": "MRSTIVEN VS 33 WOMEN ❤️",
       "canal": "lebriah",
       "tipo": "viral",
       "veces": 2.6
