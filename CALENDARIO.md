@@ -2,7 +2,7 @@
 
 Actualizado: 31/12/2026, 1:46 p. m.
 
-> **Aviso:** Google venció o quitó el permiso para subir a tu canal. Abre EMPEZAR.bat y conecta de nuevo. Si te pasa cada 7 días, tu app de Google sigue en "Pruebas": pásala a "En producción".
+> **Aviso:** YouTube no dejó descargar desde GitHub en esta vuelta. Se vuelve a intentar solo cada 4 horas. Si sigue igual, en LEEME.md están las alternativas.
 
 ## Lo que viene
 
