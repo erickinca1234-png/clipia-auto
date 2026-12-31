@@ -12,7 +12,9 @@ import { sirve, videosNuevos, videosVirales, porTurnos, rechazo } from './elecci
 import { huecosLibres } from './calendario.js';
 import { crearTitulo, etiquetasDe, descripcionDe } from './titulos.js';
 import { credenciales, abrirSesion, subirProgramado, comoEstan, miCanal, SinPermiso, LimiteDiario } from './youtube.js';
+import { spawnSync } from 'node:child_process';
 import { escribirPanel } from './panel.js';
+import { ROOT } from './config.js';
 
 const EN_GITHUB = !!process.env.GITHUB_ACTIONS;
 const DIA = 86400000;
@@ -23,6 +25,12 @@ const estado = { canales: {}, cola: [], videos: {}, clips: [], ...leerJson(ARCHI
 // Lo que el dueño quito de la pantalla no se usa ni se vuelve a elegir
 const quitados = ocultos();
 for (const k of ['cola', 'pedidos']) if (estado[k]) estado[k] = estado[k].filter(v => !quitados.has(v.id));
+// Los fallos por la herramienta de audio no fueron culpa del video: otra oportunidad.
+if (estado.arreglo !== 1) {
+  for (const p of [...(estado.pedidos || []), ...estado.cola]) p.intentos = 0;
+  for (const [id, v] of Object.entries(estado.videos)) if (/metadata_errors/.test(v.motivo || '')) delete estado.videos[id];
+  estado.arreglo = 1;
+}
 const avisos = [];
 const avisar = t => { if (!avisos.includes(t)) { avisos.push(t); decir(`AVISO: ${t}`); } };
 const guardar = () => { estado.avisos = avisos; guardarJson(ARCHIVO_ESTADO, estado); };
@@ -31,6 +39,24 @@ if (process.env.GITHUB_REPOSITORY) estado.repo = process.env.GITHUB_REPOSITORY;
 
 const ocupados = () => estado.clips.filter(c => ['programado', 'sin_subir'].includes(c.estado) && new Date(c.publicar) > new Date()).map(c => c.publicar);
 const huecos = () => huecosLibres({ horarios: CONFIG.horarios, zona: CONFIG.zona, dias: CONFIG.diasPorDelante, ocupados: ocupados() });
+
+// GitHub corta a las 3 horas: no se empieza nada nuevo si falta poco.
+const INICIO = Date.now();
+const sinTiempo = () => EN_GITHUB && Date.now() - INICIO > 140 * 60000;
+
+// Guarda en el repositorio despues de cada video: la pantalla avanza sola y, si
+// la vuelta se corta, no se pierde ni se repite lo que ya se subio.
+function publicarAvance() {
+  guardar();
+  if (!EN_GITHUB || process.env.CLIPIA_SIN_GIT) return;
+  escribirPanel(estado, canales);
+  const git = (...a) => spawnSync('git', ['-c', 'user.name=ClipIA Auto', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', ...a], { cwd: ROOT, encoding: 'utf8' });
+  git('add', 'datos', 'docs', 'CALENDARIO.md');
+  if (git('diff', '--cached', '--quiet').status === 0) return;
+  git('commit', '-qm', 'Calendario al día');
+  if (git('pull', '-q', '--rebase', '-X', 'theirs').status !== 0) { git('rebase', '--abort'); return; }
+  git('push', '-q');
+}
 
 // ---------------------------------------------------------------------------
 async function sesionDeYouTube() {
@@ -135,10 +161,13 @@ async function trabajarVideo(v, sesion, delPc = null) {
     }).sort((a, b) => b.score - a.score).slice(0, CONFIG.clipsPorVideo);
     if (!elegidos.length) { cerrar('descartado', 'sin momentos claros para cortar'); return 'ok'; }
 
-    let hechos = 0;
+    // Si un intento anterior alcanzo a sacar clips de este video, no se repiten.
+    const previos = estado.clips.filter(c => c.videoId === v.id && c.estado !== 'borrado');
+    let hechos = previos.length;
     for (const [i, clip] of elegidos.entries()) {
       const [publicar] = huecos();
-      if (!publicar) break;
+      if (!publicar || sinTiempo() || hechos >= CONFIG.clipsPorVideo) break;
+      if (previos.some(c => clip.start < c.hasta && clip.end > c.desde)) continue;
       clip.title = await crearTitulo({
         tituloVideo: ficha.titulo, canal: ficha.canal, texto: clip.text, numero: i + 1,
         usados: estado.clips.map(c => c.titulo)
@@ -232,7 +261,7 @@ async function vuelta() {
   let frenado = bloqueo;
   try {
     guardar();
-    for (let n = 0; n < CONFIG.videosPorEjecucion && huecos().length; n++) {
+    for (let n = 0; n < CONFIG.videosPorEjecucion && huecos().length && !sinTiempo(); n++) {
       if (huboSesion && !sesion.token) break; // limite del dia: se sigue en la proxima vuelta
       // Si YouTube frena, se sigue con lo que no viene de YouTube.
       const i = frenado ? estado.cola.findIndex(q => q.drive) : 0;
@@ -265,7 +294,7 @@ async function conTuPc(virales, sesion, huboSesion) {
   const activos = new Set(canales.filter(c => c.activo !== false).map(c => normalizarCanal(c.url)));
   estado.pedidos = (estado.pedidos || []).filter(p => !estado.videos[p.id] && activos.has(p.canalUrl));
   for (const p of [...estado.pedidos]) {
-    if (!huecos().length || (huboSesion && !sesion.token)) break;
+    if (!huecos().length || sinTiempo() || (huboSesion && !sesion.token)) break;
     const n = nombres(p.id), hoja = path.join(TMP_DIR, `v_${p.id}-ficha.json`);
     try {
       if (!await recibir(estado.repo, n.ficha, hoja, llave)) continue; // tu PC aun no lo manda
@@ -286,7 +315,7 @@ async function conTuPc(virales, sesion, huboSesion) {
       avisar(`"${p.titulo}" falló (intento ${p.intentos} de 3): ${String(e.message).slice(-200)}`);
       if (p.intentos >= 3) { estado.videos[p.id] = { como: 'fallido', motivo: String(e.message).slice(-200), ...datosDe(p), fecha: new Date().toISOString() }; estado.pedidos = estado.pedidos.filter(x => x.id !== p.id); }
     }
-    guardar();
+    publicarAvance();
   }
   while (estado.pedidos.length < 3 && huecos().length > estado.pedidos.length * CONFIG.clipsPorVideo) {
     const v = estado.cola.shift() || virales.shift();

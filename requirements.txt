@@ -1,5 +1,6 @@
 yt-dlp[default]
 faster-whisper
+av<19
 opencv-python-headless
 numpy
 Pillow

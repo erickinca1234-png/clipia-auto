@@ -73,16 +73,21 @@ export async function extractAudio(src, jobId) {
 }
 
 const FASTER_SCRIPT = `
-import sys, json
+import sys, json, wave
 try:
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
 except Exception:
     pass
+import numpy as np
 from faster_whisper import WhisperModel
 wav, model_size, out = sys.argv[1], sys.argv[2], sys.argv[3]
 model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=0)
-segments, info = model.transcribe(wav, vad_filter=True, beam_size=1, word_timestamps=True,
+# El audio se abre aqui y no con PyAV: PyAV 19 quito una opcion que faster-whisper
+# todavia usa y fallaba todo. ffmpeg ya lo dejo en mono, 16 kHz y 16 bits.
+with wave.open(wav, "rb") as f:
+    audio = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+segments, info = model.transcribe(audio, vad_filter=True, beam_size=1, word_timestamps=True,
                                   vad_parameters=dict(min_silence_duration_ms=400))
 data = []
 for s in segments:
