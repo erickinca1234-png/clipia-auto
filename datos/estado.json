@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2026-12-31T19:12:28.299Z"
+      "revisado": "2026-12-31T19:29:39.931Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,14 +247,18 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2026-12-31T19:12:29.803Z"
+      "revisado": "2026-12-31T19:29:41.730Z"
     }
   },
   "cola": [],
   "videos": {},
   "clips": [],
-  "ultimaVuelta": "2026-12-31T19:12:29.821Z",
-  "avisos": [],
+  "ultimaVuelta": "2026-12-31T19:31:07.288Z",
+  "avisos": [
+    "\"LEBRIAH VS 100 WOMEN: LATIN AMERICA 🌎\" falló (intento 1 de 3): ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"generated/av/container/core.py\", line 482, in av.container.core.open\nTypeError: open() got an unexpected keyword argument 'metadata_errors'\n",
+    "\"CHOOSE YOUR CHRISTMAS CRUSH\" falló (intento 1 de 3): ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"generated/av/container/core.py\", line 482, in av.container.core.open\nTypeError: open() got an unexpected keyword argument 'metadata_errors'\n",
+    "\"LOOKING FOR THE PERFECT 2v2 😍 | Puerto Rico 🇵🇷\" falló (intento 1 de 3): ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"generated/av/container/core.py\", line 482, in av.container.core.open\nTypeError: open() got an unexpected keyword argument 'metadata_errors'\n"
+  ],
   "repo": "erickinca1234-png/clipia-auto",
   "destino": {
     "id": "UC8MBrwplqHd8174_j7b8nZQ",
@@ -268,7 +272,7 @@
       "canal": "lebriah",
       "permiso": "autorizado",
       "drive": false,
-      "intentos": 0,
+      "intentos": 1,
       "motivo": "nuevo",
       "canalUrl": "https://www.youtube.com/@lebriah",
       "pedido": "2026-12-31T19:12:29.816Z"
@@ -279,7 +283,7 @@
       "canal": "Andresitow",
       "permiso": "autorizado",
       "drive": false,
-      "intentos": 0,
+      "intentos": 1,
       "motivo": "nuevo",
       "canalUrl": "https://www.youtube.com/@andresitow",
       "pedido": "2026-12-31T19:12:29.819Z"
@@ -292,19 +296,12 @@
       "permiso": "autorizado",
       "drive": false,
       "veces": 6.4,
-      "intentos": 0,
+      "intentos": 1,
       "motivo": "viral",
       "pedido": "2026-12-31T19:12:29.821Z"
     }
   ],
   "proximos": [
-    {
-      "id": "DdgWjCCv6UA",
-      "titulo": "RATING THE BEST KISS",
-      "canal": "Andresitow",
-      "tipo": "viral",
-      "veces": 7.3
-    },
     {
       "id": "-AlxjoabaJk",
       "titulo": "POP THE BALLOON OR FIND LOVE 😍 | Puerto Rico 🇵🇷",
@@ -313,11 +310,11 @@
       "veces": 6.2
     },
     {
-      "id": "Cnl3o0uBloQ",
-      "titulo": "WESTCOL VS 100 WOMEN",
+      "id": "DdgWjCCv6UA",
+      "titulo": "RATING THE BEST KISS",
       "canal": "Andresitow",
       "tipo": "viral",
-      "veces": 6.1
+      "veces": 7.3
     },
     {
       "id": "B9yXKLW7yjk",
@@ -327,11 +324,11 @@
       "veces": 3.8
     },
     {
-      "id": "yuDvjr1Az-g",
-      "titulo": "LUKAS URKIJO VS 20 WOMEN",
+      "id": "Cnl3o0uBloQ",
+      "titulo": "WESTCOL VS 100 WOMEN",
       "canal": "Andresitow",
       "tipo": "viral",
-      "veces": 5
+      "veces": 6.1
     },
     {
       "id": "t3H5DnhQivE",
@@ -339,6 +336,13 @@
       "canal": "lebriah",
       "tipo": "viral",
       "veces": 3
+    },
+    {
+      "id": "yuDvjr1Az-g",
+      "titulo": "LUKAS URKIJO VS 20 WOMEN",
+      "canal": "Andresitow",
+      "tipo": "viral",
+      "veces": 5
     }
   ]
 }
