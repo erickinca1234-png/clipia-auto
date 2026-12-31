@@ -259,6 +259,14 @@
       "canal": "lebriah",
       "tipo": "nuevo",
       "fecha": "2026-12-31T20:11:15.063Z"
+    },
+    "Bk2Zq1tG3jA": {
+      "como": "hecho",
+      "motivo": "3 clips",
+      "titulo": "CHOOSE YOUR CHRISTMAS CRUSH",
+      "canal": "Andresitow",
+      "tipo": "nuevo",
+      "fecha": "2026-12-31T20:25:40.026Z"
     }
   },
   "clips": [
@@ -330,6 +338,75 @@
       "hasta": 2141,
       "masRepetido": false,
       "youtubeId": "EguTz42yWRs"
+    },
+    {
+      "id": "v_Bk2Zq1tG3jA-01",
+      "titulo": "¿Viajarás hasta España solo para acompañar a tu crush?",
+      "archivo": "v_Bk2Zq1tG3jA-01.mp4",
+      "publicar": "2027-01-01T22:30:00.000Z",
+      "estado": "programado",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "escoge",
+        "crush",
+        "navidad"
+      ],
+      "descripcion": "¿Viajarás hasta España solo para acompañar a tu crush?\n\nVideo completo: \"ESCOGE TU CRUSH NAVIDAD\" de Andresitow\nhttps://youtu.be/Bk2Zq1tG3jA?t=907\n\n#shorts #viral #escoge #crush #navidad",
+      "videoId": "Bk2Zq1tG3jA",
+      "videoTitulo": "ESCOGE TU CRUSH NAVIDAD",
+      "canal": "Andresitow",
+      "motivo": "nuevo",
+      "desde": 907,
+      "hasta": 967,
+      "masRepetido": true,
+      "youtubeId": "EZnX7cDEHxo"
+    },
+    {
+      "id": "v_Bk2Zq1tG3jA-02",
+      "titulo": "La verdad que me gusta en Aris",
+      "archivo": "v_Bk2Zq1tG3jA-02.mp4",
+      "publicar": "2027-01-02T01:30:00.000Z",
+      "estado": "programado",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "escoge",
+        "crush",
+        "navidad"
+      ],
+      "descripcion": "La verdad que me gusta en Aris\n\nVideo completo: \"ESCOGE TU CRUSH NAVIDAD\" de Andresitow\nhttps://youtu.be/Bk2Zq1tG3jA?t=1042\n\n#shorts #viral #escoge #crush #navidad",
+      "videoId": "Bk2Zq1tG3jA",
+      "videoTitulo": "ESCOGE TU CRUSH NAVIDAD",
+      "canal": "Andresitow",
+      "motivo": "nuevo",
+      "desde": 1043,
+      "hasta": 1102,
+      "masRepetido": true,
+      "youtubeId": "d2MjdgWZkfs"
+    },
+    {
+      "id": "v_Bk2Zq1tG3jA-03",
+      "titulo": "El secreto para que tus hijos te elijan",
+      "archivo": "v_Bk2Zq1tG3jA-03.mp4",
+      "publicar": "2027-01-02T17:00:00.000Z",
+      "estado": "programado",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "escoge",
+        "crush",
+        "navidad"
+      ],
+      "descripcion": "El secreto para que tus hijos te elijan\n\nVideo completo: \"ESCOGE TU CRUSH NAVIDAD\" de Andresitow\nhttps://youtu.be/Bk2Zq1tG3jA?t=1881\n\n#shorts #viral #escoge #crush #navidad",
+      "videoId": "Bk2Zq1tG3jA",
+      "videoTitulo": "ESCOGE TU CRUSH NAVIDAD",
+      "canal": "Andresitow",
+      "motivo": "nuevo",
+      "desde": 1881,
+      "hasta": 1941,
+      "masRepetido": true,
+      "youtubeId": "FNqwj3_CFTk"
     }
   ],
   "ultimaVuelta": "2026-12-31T19:31:07.288Z",
@@ -341,17 +418,6 @@
     "foto": "https://yt3.ggpht.com/db2VkA25bThh9j22aJQfT-YMbkAXLTWXp20VBt1-YVWnd9hpK_ccNgP24wclZzPQtLAS9BeY=s88-c-k-c0x00ffffff-no-rj"
   },
   "pedidos": [
-    {
-      "id": "Bk2Zq1tG3jA",
-      "titulo": "CHOOSE YOUR CHRISTMAS CRUSH",
-      "canal": "Andresitow",
-      "permiso": "autorizado",
-      "drive": false,
-      "intentos": 0,
-      "motivo": "nuevo",
-      "canalUrl": "https://www.youtube.com/@andresitow",
-      "pedido": "2026-12-31T19:12:29.819Z"
-    },
     {
       "id": "na2m6ygjOjY",
       "titulo": "LOOKING FOR THE PERFECT 2v2 😍 | Puerto Rico 🇵🇷",

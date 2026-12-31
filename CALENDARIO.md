@@ -1,6 +1,6 @@
 # Calendario de clips
 
-Actualizado: 31/12/2026, 3:11 p. m.
+Actualizado: 31/12/2026, 3:25 p. m.
 
 ## Lo que viene
 
@@ -9,3 +9,6 @@ Actualizado: 31/12/2026, 3:11 p. m.
 | jue, 31 de dic, 5:30 p. m. | [LA RELACIÓN QUE TERMINÓ CON UN TIRO: ME TIEMO A LEY](https://youtu.be/kKHbr-KG7eE) | lebriah | Programado |
 | jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Programado |
 | vie, 1 de ene, 12:00 p. m. | [La edad minima para estar con un hombre en Latinoamerica](https://youtu.be/EguTz42yWRs) | lebriah | Programado |
+| vie, 1 de ene, 5:30 p. m. | [¿Viajarás hasta España solo para acompañar a tu crush?](https://youtu.be/EZnX7cDEHxo) | Andresitow | Programado |
+| vie, 1 de ene, 8:30 p. m. | [La verdad que me gusta en Aris](https://youtu.be/d2MjdgWZkfs) | Andresitow | Programado |
+| sáb, 2 de ene, 12:00 p. m. | [El secreto para que tus hijos te elijan](https://youtu.be/FNqwj3_CFTk) | Andresitow | Programado |
