@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2026-12-31T19:00:47.879Z"
+      "revisado": "2026-12-31T19:12:28.299Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,10 +247,21 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2026-12-31T19:00:49.891Z"
+      "revisado": "2026-12-31T19:12:29.803Z"
     }
   },
-  "cola": [
+  "cola": [],
+  "videos": {},
+  "clips": [],
+  "ultimaVuelta": "2026-12-31T19:12:29.821Z",
+  "avisos": [],
+  "repo": "erickinca1234-png/clipia-auto",
+  "destino": {
+    "id": "UC8MBrwplqHd8174_j7b8nZQ",
+    "nombre": "Consmit",
+    "foto": "https://yt3.ggpht.com/db2VkA25bThh9j22aJQfT-YMbkAXLTWXp20VBt1-YVWnd9hpK_ccNgP24wclZzPQtLAS9BeY=s88-c-k-c0x00ffffff-no-rj"
+  },
+  "pedidos": [
     {
       "id": "pewOlNszxV0",
       "titulo": "LEBRIAH VS 100 WOMEN: LATIN AMERICA 🌎",
@@ -258,7 +269,9 @@
       "permiso": "autorizado",
       "drive": false,
       "intentos": 0,
-      "motivo": "nuevo"
+      "motivo": "nuevo",
+      "canalUrl": "https://www.youtube.com/@lebriah",
+      "pedido": "2026-12-31T19:12:29.816Z"
     },
     {
       "id": "Bk2Zq1tG3jA",
@@ -267,14 +280,65 @@
       "permiso": "autorizado",
       "drive": false,
       "intentos": 0,
-      "motivo": "nuevo"
+      "motivo": "nuevo",
+      "canalUrl": "https://www.youtube.com/@andresitow",
+      "pedido": "2026-12-31T19:12:29.819Z"
+    },
+    {
+      "id": "na2m6ygjOjY",
+      "titulo": "LOOKING FOR THE PERFECT 2v2 😍 | Puerto Rico 🇵🇷",
+      "canal": "lebriah",
+      "canalUrl": "https://www.youtube.com/@lebriah",
+      "permiso": "autorizado",
+      "drive": false,
+      "veces": 6.4,
+      "intentos": 0,
+      "motivo": "viral",
+      "pedido": "2026-12-31T19:12:29.821Z"
     }
   ],
-  "videos": {},
-  "clips": [],
-  "ultimaVuelta": "2026-12-31T19:00:51.275Z",
-  "avisos": [
-    "YouTube no dejó descargar desde GitHub en esta vuelta. Se vuelve a intentar solo cada 4 horas. Si sigue igual, en LEEME.md están las alternativas."
-  ],
-  "repo": "erickinca1234-png/clipia-auto"
+  "proximos": [
+    {
+      "id": "DdgWjCCv6UA",
+      "titulo": "RATING THE BEST KISS",
+      "canal": "Andresitow",
+      "tipo": "viral",
+      "veces": 7.3
+    },
+    {
+      "id": "-AlxjoabaJk",
+      "titulo": "POP THE BALLOON OR FIND LOVE 😍 | Puerto Rico 🇵🇷",
+      "canal": "lebriah",
+      "tipo": "viral",
+      "veces": 6.2
+    },
+    {
+      "id": "Cnl3o0uBloQ",
+      "titulo": "WESTCOL VS 100 WOMEN",
+      "canal": "Andresitow",
+      "tipo": "viral",
+      "veces": 6.1
+    },
+    {
+      "id": "B9yXKLW7yjk",
+      "titulo": "Pop the balloon or find love 😍 | Episode 2",
+      "canal": "lebriah",
+      "tipo": "viral",
+      "veces": 3.8
+    },
+    {
+      "id": "yuDvjr1Az-g",
+      "titulo": "LUKAS URKIJO VS 20 WOMEN",
+      "canal": "Andresitow",
+      "tipo": "viral",
+      "veces": 5
+    },
+    {
+      "id": "t3H5DnhQivE",
+      "titulo": "20 MEN VS 1 ARTIST: YERIMUA 🇲🇽",
+      "canal": "lebriah",
+      "tipo": "viral",
+      "veces": 3
+    }
+  ]
 }
