@@ -16,7 +16,7 @@ window.ClipIAAutomatico = (() => {
 .au .hu a,.au td a{color:var(--text)}.au small{display:block;color:var(--muted);font-size:12.5px}.au small.g{color:var(--green)}.au small.a{color:var(--amber)}
 .au ol{margin:12px 0 16px;padding-left:20px}.au li{padding:3px 0}.au li.ok{color:var(--green)}.au .avi{background:rgba(255,180,58,.08);border:1px solid rgba(255,180,58,.35);color:#FFDFA8;padding:11px 14px;border-radius:10px;margin-bottom:12px;font-size:14px}.au .rol{overflow-x:auto}
 .au .dest{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.au .dest img{border-radius:50%}.au .dest div{flex:1;min-width:0}.au .dest b{font-size:18px;overflow-wrap:anywhere}
-.au .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}.au .vid{color:var(--text);text-decoration:none;min-width:0}.au .vid:hover b{color:var(--blue)}
+.au .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}.au .vid{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.au .vid a{color:var(--text);text-decoration:none;width:100%}.au .vid a:hover b{color:var(--blue)}.au .vid button{margin-top:auto}
 .au .vid b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;margin:8px 0 2px;overflow-wrap:anywhere}
 .au .min{display:block;position:relative;aspect-ratio:16/9;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;overflow:hidden}.au .min img{width:100%;height:100%;object-fit:cover;display:block}
 .au .min i{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:#070a11;color:var(--text)}.au .min i.g{color:var(--green)}.au .min i.a{color:var(--amber)}.au .min i.r{color:var(--red)}`;
@@ -61,13 +61,13 @@ window.ClipIAAutomatico = (() => {
     const uno = v => {
       const [t, k] = ETAPA[v.etapa] || [v.etapa, 'm'];
       const id = encodeURIComponent(v.id), url = v.drive ? `https://drive.google.com/file/d/${id}/view` : `https://www.youtube.com/watch?v=${id}`;
-      return `<a class="vid" href="${url}" target="_blank" rel="noopener"><span class="min">${v.drive ? '' : `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`}<i class="${k}">${h(v.etapa === 'hecho' ? `${v.clips} ${v.clips === 1 ? 'clip listo' : 'clips listos'}` : t)}</i></span>
-        <b>${h(v.titulo)}</b><small>${h(v.canal)} · ${v.motivo === 'viral' ? `viral, ${h(String(v.veces).replace('.', ','))} veces lo normal` : 'video nuevo'}</small>${v.nota ? `<small class="a">${h(v.nota)}</small>` : ''}</a>`;
+      return `<div class="vid"><a href="${url}" target="_blank" rel="noopener"><span class="min">${v.drive ? '' : `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`}<i class="${k}">${h(v.etapa === 'hecho' ? `${v.clips} ${v.clips === 1 ? 'clip listo' : 'clips listos'}` : t)}</i></span>
+        <b>${h(v.titulo)}</b><small>${h(v.canal)} · ${v.motivo === 'viral' ? `viral, ${h(String(v.veces).replace('.', ','))} veces lo normal` : 'video nuevo'}</small>${v.nota ? `<small class="a">${h(v.nota)}</small>` : ''}</a><button type="button" class="btn danger sm" data-ocultar="${h(v.id)}" data-hecho="${v.etapa === 'hecho' ? 1 : ''}" aria-label="Quitar ${h(v.titulo)}">Quitar</button></div>`;
     };
-    const vs = d.videos || [], van = vs.filter(v => ['descarga', 'cola'].includes(v.etapa)), ya = vs.filter(v => !van.includes(v));
+    const vs = d.videos || [], van = vs.filter(v => ['descarga', 'cola'].includes(v.etapa)), ya = vs.filter(v => !van.includes(v)), listos = ya.filter(v => v.etapa === 'hecho');
     return `<div class="card" id="au-videos"><h3>Videos elegidos</h3><p class="muted" style="margin:0">De estos salen los próximos clips, en este orden.</p>
       ${van.length ? `<div class="vids">${van.map(uno).join('')}</div>` : '<p class="muted" style="margin:14px 0 0">Todavía no hay videos elegidos. Aparecen después de la próxima vuelta.</p>'}
-      ${ya.length ? `<h3 style="margin:24px 0 0">Ya trabajados</h3><div class="vids">${ya.map(uno).join('')}</div>` : ''}</div>`;
+      ${ya.length ? `<div class="row" style="justify-content:space-between;flex-wrap:wrap;margin-top:24px"><h3>Ya trabajados</h3>${listos.length > 1 ? `<button type="button" class="btn ghost sm" data-limpiar="${h(listos.map(v => v.id).join(' '))}">Quitar los ${listos.length} que ya tienen clips</button>` : ''}</div><div class="vids">${ya.map(uno).join('')}</div>` : ''}</div>`;
   }
 
   function pintar(el, d, o) {
@@ -123,6 +123,8 @@ window.ClipIAAutomatico = (() => {
       for (const k of ['subtitulos', 'traducirAlEspanol', 'emojis', 'tituloEnPantalla', 'finalSuscribete']) v[k] = f[k].checked;
       hacer(e.submitter || e.target.querySelector('.fin .btn'), 'ajustes', v);
     };
+    el.querySelectorAll('[data-ocultar]').forEach(b => { b.onclick = () => { if (confirm(b.dataset.hecho ? '¿Quitar este video de la lista? Sus clips siguen en tu calendario y en YouTube.' : '¿Quitar este video? No se van a sacar clips de él.')) hacer(b, 'ocultar', { ids: [b.dataset.ocultar] }); }; });
+    el.querySelectorAll('[data-limpiar]').forEach(b => { b.onclick = () => { if (confirm('¿Quitar de la lista todos los que ya tienen clips? Los clips siguen en tu calendario y en YouTube.')) hacer(b, 'ocultar', { ids: b.dataset.limpiar.split(' ') }); }; });
     el.querySelectorAll('[data-desc]').forEach(b => { b.onclick = () => hacer(b, 'descargas', { accion: b.dataset.desc }); });
     el.querySelectorAll('[data-montar]').forEach(b => { b.onclick = () => hacer(b, 'montar', {}); });
   }

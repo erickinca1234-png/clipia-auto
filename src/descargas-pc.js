@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT, TMP_DIR, ARCHIVO_ESTADO, ARCHIVO_CREDENCIALES, CONFIG, leerJson, guardarJson } from './config.js';
 import { fichaDelVideo, descargar, BloqueoYouTube } from './fuentes.js';
 import { rechazo } from './eleccion.js';
+import { ocultos } from './ocultar.js';
 import { cifrar, ENTREGA, nombres } from './traspaso.js';
 
 const encender = process.argv.includes('--encender'), apagar = process.argv.includes('--apagar');
@@ -16,7 +17,7 @@ const decir = t => console.log(`${new Date().toLocaleTimeString('es-CO')}  ${t}`
 const sincronizar = () => correr(process.execPath, [path.join(ROOT, 'src', 'pc.js'), '--solo-sincronizar']);
 const lanzar = () => correr('gh', ['workflow', 'run', 'automatico.yml']).status === 0;
 const estado = () => leerJson(ARCHIVO_ESTADO, {});
-const pendientes = () => (estado().pedidos || []).filter(p => !estado().videos?.[p.id]);
+const pendientes = () => (estado().pedidos || []).filter(p => !estado().videos?.[p.id] && !ocultos().has(p.id));
 
 function cambiarModo(modo) {
   const f = path.join(ROOT, 'config.json');

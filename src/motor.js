@@ -6,6 +6,7 @@ import { CONFIG, TMP_DIR, OUTPUT_DIR, ARCHIVO_CANALES, ARCHIVO_ESTADO, leerJson,
 import { probe, extractAudio, transcribe, segmentsFromSilence, renderClip, cleanupTmp } from './pipeline.js';
 import { videosDelCanal, fichaDelVideo, descargar, esDrive, normalizarCanal, BloqueoYouTube } from './fuentes.js';
 import { momentos } from './duracion.js';
+import { ocultos } from './ocultar.js';
 import { recibir, nombres } from './traspaso.js';
 import { sirve, videosNuevos, videosVirales, porTurnos, rechazo } from './eleccion.js';
 import { huecosLibres } from './calendario.js';
@@ -19,6 +20,9 @@ const decir = t => console.log(`${new Date().toISOString().slice(11, 19)}  ${t}`
 
 const canales = leerJson(ARCHIVO_CANALES, []);
 const estado = { canales: {}, cola: [], videos: {}, clips: [], ...leerJson(ARCHIVO_ESTADO, {}) };
+// Lo que el dueño quito de la pantalla no se usa ni se vuelve a elegir
+const quitados = ocultos();
+for (const k of ['cola', 'pedidos']) if (estado[k]) estado[k] = estado[k].filter(v => !quitados.has(v.id));
 const avisos = [];
 const avisar = t => { if (!avisos.includes(t)) { avisos.push(t); decir(`AVISO: ${t}`); } };
 const guardar = () => { estado.avisos = avisos; guardarJson(ARCHIVO_ESTADO, estado); };
@@ -80,7 +84,7 @@ async function buscarVideos() {
       const antes = estado.canales[url];
       const listos = videos.filter(v => sirve(v, limites));
       const modo = canal.modo || 'ambos';
-      const libre = v => !estado.videos[v.id] && !estado.cola.some(q => q.id === v.id) && !estado.pedidos?.some(q => q.id === v.id);
+      const libre = v => !quitados.has(v.id) && !estado.videos[v.id] && !estado.cola.some(q => q.id === v.id) && !estado.pedidos?.some(q => q.id === v.id);
       const conDatos = v => ({ id: v.id, titulo: v.titulo, canal: real, canalUrl: url, permiso: canal.permiso, drive: esDrive(url), veces: v.veces, intentos: 0 });
       // En Drive no hay vistas ni orden por fecha: cuenta todo lo que no se haya trabajado.
       const n = esDrive(url) ? listos.filter(libre) : modo === 'virales' ? [] : videosNuevos(listos, antes?.conocidos).filter(libre);

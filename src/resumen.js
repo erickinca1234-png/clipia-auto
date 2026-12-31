@@ -21,14 +21,14 @@ export function resumen(estado, canales, config) {
     id, drive: !!v.drive, titulo: v.titulo || 'Video', canal: v.canal || '', motivo: v.tipo || v.motivo, veces: v.veces || null, etapa, nota: nota || null,
     clips: clips.filter(c => c.videoId === id).length
   });
-  const vistos = new Set(), unico = v => !vistos.has(v.id) && vistos.add(v.id);
+  const vistos = new Set(config.ocultos || []), unico = v => !vistos.has(v.id) && vistos.add(v.id);
   const videos = [
     ...(estado.pedidos || []).map(v => video(v.id, v, 'descarga')),
     ...(estado.cola || []).map(v => video(v.id, v, 'cola')),
     ...(estado.proximos || []).map(v => video(v.id, v, 'cola')),
-    ...Object.entries(estado.videos || {}).filter(([, v]) => v.titulo).sort(([, a], [, b]) => (a.fecha > b.fecha ? -1 : 1)).slice(0, 12)
+    ...Object.entries(estado.videos || {}).filter(([, v]) => v.titulo).sort(([, a], [, b]) => (a.fecha > b.fecha ? -1 : 1))
       .map(([id, v]) => video(id, v, v.como === 'hecho' ? 'hecho' : 'saltado', v.como === 'hecho' ? null : v.motivo))
-  ].filter(unico);
+  ].filter(unico).slice(0, 40);
   return {
     videos, destino: estado.destino || null,
     repo: /^[\w.-]+\/[\w.-]+$/.test(estado.repo || '') ? estado.repo : null,

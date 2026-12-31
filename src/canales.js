@@ -38,5 +38,6 @@ export function leerFormulario(cuerpo) {
     campos[t.trim().toLowerCase()] = r.join('\n').trim();
   }
   if (campos.ajustes) { try { return { ajustes: JSON.parse(campos.ajustes) }; } catch { throw new Error('Las opciones llegaron incompletas.'); } }
+  if (campos.ocultar) return { ocultar: campos.ocultar.split(/[\s,]+/) };
   return { texto: campos.canales, accion: campos['qué hacer'], permiso: campos.permiso, modo: campos.videos };
 }

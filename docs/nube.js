@@ -53,10 +53,10 @@
       if (!D.repo) throw new Error('Esta copia todavía no está en GitHub. Súbela desde ClipIA, en la sección Automático.');
       const clave = leer();
       if (!clave) { zona.scrollIntoView({ block: 'center' }); zona.querySelector('#cl')?.focus({ preventScroll: true }); throw new Error('Primero activa el guardado directo, arriba. Es una sola vez.'); }
-      const ajustes = que === 'ajustes';
+      const ajustes = que === 'ajustes', ocultar = que === 'ocultar';
       const { number } = await api('/issues', clave, {
-        title: ajustes ? 'Ajustes' : 'Canales',
-        body: ajustes ? `### Ajustes\n\n${JSON.stringify(v)}` : `### Canales\n\n${v.texto.trim()}\n\n### Permiso\n\n${P[v.permiso] || ''}\n\n### Videos\n\n${M[v.modo] || ''}\n\n### Qué hacer\n\n${v.accion}`
+        title: ajustes || ocultar ? 'Ajustes' : 'Canales',
+        body: ocultar ? `### Ocultar\n\n${v.ids.join(' ')}` : ajustes ? `### Ajustes\n\n${JSON.stringify(v)}` : `### Canales\n\n${v.texto.trim()}\n\n### Permiso\n\n${P[v.permiso] || ''}\n\n### Videos\n\n${M[v.modo] || ''}\n\n### Qué hacer\n\n${v.accion}`
       });
       if (ajustes) D.ajustes = v;
       // Se espera la respuesta para decir lo que de verdad paso.
@@ -64,9 +64,10 @@
         await espera(window.CLIPIA_ESPERA || 4000);
         const c = await api(`/issues/${number}/comments`, clave).catch(() => []);
         if (c.length) {
-          const texto = c[0].body.trim(), ok = !/^No se pudo|^Falta|^No escribiste|debe estar|no es válido|incompletas/m.test(texto);
+          const texto = c[0].body.trim(), ok = !/^No se pudo|^Falta|^No escribiste|^No se indicó|debe estar|no es válido|incompletas/m.test(texto);
+          if (ocultar && ok) D.videos = D.videos.filter(x => !v.ids.includes(x.id));
           if (!ajustes && v.accion === 'quitar' && ok) D.canales = D.canales.filter(x => x.url !== v.texto);
-          return { ok, mensaje: texto + (ajustes || v.accion === 'quitar' ? '' : ' La lista se actualiza aquí en un par de minutos.'), datos: D };
+          return { ok, mensaje: texto + (ajustes || ocultar || v.accion === 'quitar' ? '' : ' La lista se actualiza aquí en un par de minutos.'), datos: D };
         }
       }
       return { mensaje: 'Enviado. GitHub está ocupado y lo guarda en unos minutos.' };

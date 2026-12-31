@@ -3,6 +3,7 @@ import readline from 'node:readline/promises';
 import { ARCHIVO_CANALES, leerJson } from './config.js';
 import { cambiarCanales, leerFormulario } from './canales.js';
 import { cambiarAjustes } from './ajustes.js';
+import { ocultarVideos } from './ocultar.js';
 
 export async function preguntarCanales(rl) {
   const lista = leerJson(ARCHIVO_CANALES, []);
@@ -20,7 +21,7 @@ if (process.argv[1]?.endsWith('canal.js')) {
   try {
     if (process.env.CUERPO != null) {
       const p = leerFormulario(process.env.CUERPO);
-      r = p.ajustes ? { cambios: 1, mensajes: [cambiarAjustes(p.ajustes)] } : cambiarCanales(p);
+      r = p.ocultar ? { cambios: 1, mensajes: [ocultarVideos(p.ocultar)] } : p.ajustes ? { cambios: 1, mensajes: [cambiarAjustes(p.ajustes)] } : cambiarCanales(p);
     }
     else {
       const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
