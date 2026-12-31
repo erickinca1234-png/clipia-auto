@@ -1,13 +1,11 @@
 # Calendario de clips
 
-Actualizado: 31/12/2026, 2:31 p. m.
-
-> **Aviso:** "LEBRIAH VS 100 WOMEN: LATIN AMERICA 🌎" falló (intento 1 de 3): ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File "generated/av/container/core.py", line 482, in av.container.core.open TypeError: open() got an unexpected keyword argument 'metadata\_errors' 
-
-> **Aviso:** "CHOOSE YOUR CHRISTMAS CRUSH" falló (intento 1 de 3): ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File "generated/av/container/core.py", line 482, in av.container.core.open TypeError: open() got an unexpected keyword argument 'metadata\_errors' 
-
-> **Aviso:** "LOOKING FOR THE PERFECT 2v2 😍 \| Puerto Rico 🇵🇷" falló (intento 1 de 3): ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File "generated/av/container/core.py", line 482, in av.container.core.open TypeError: open() got an unexpected keyword argument 'metadata\_errors' 
+Actualizado: 31/12/2026, 3:11 p. m.
 
 ## Lo que viene
 
-Nada programado todavía.
+| Cuándo | Clip | Canal | Estado |
+|---|---|---|---|
+| jue, 31 de dic, 5:30 p. m. | [LA RELACIÓN QUE TERMINÓ CON UN TIRO: ME TIEMO A LEY](https://youtu.be/kKHbr-KG7eE) | lebriah | Programado |
+| jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Programado |
+| vie, 1 de ene, 12:00 p. m. | [La edad minima para estar con un hombre en Latinoamerica](https://youtu.be/EguTz42yWRs) | lebriah | Programado |
