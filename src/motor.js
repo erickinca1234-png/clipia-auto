@@ -10,7 +10,7 @@ import { ocultos } from './ocultar.js';
 import { recibir, nombres } from './traspaso.js';
 import { sirve, videosNuevos, videosVirales, porTurnos, rechazo } from './eleccion.js';
 import { huecosLibres } from './calendario.js';
-import { crearTitulo, etiquetasDe, descripcionDe } from './titulos.js';
+import { prepararIA, crearTitulo, etiquetasDe, descripcionDe } from './titulos.js';
 import { credenciales, abrirSesion, subirProgramado, comoEstan, miCanal, SinPermiso, LimiteDiario } from './youtube.js';
 import { spawnSync } from 'node:child_process';
 import { escribirPanel } from './panel.js';
@@ -134,6 +134,7 @@ async function buscarVideos() {
 // Lo que la pantalla muestra de cada video elegido
 const datosDe = v => ({ titulo: v.titulo, canal: v.canal, tipo: v.motivo, veces: v.veces, drive: v.drive || undefined });
 
+let iaLista = null;
 async function trabajarVideo(v, sesion, delPc = null) {
   const trabajo = `v_${v.id}`;
   const cerrar = (como, motivo) => { estado.videos[v.id] = { como, motivo, ...datosDe(v), fecha: new Date().toISOString() }; };
@@ -145,6 +146,7 @@ async function trabajarVideo(v, sesion, delPc = null) {
     const no = rechazo(v, ficha, CONFIG.duracionVideo);
     if (no) { cerrar('descartado', no); decir(`  Se salta: ${no}.`); return 'ok'; }
 
+    await (iaLista ||= prepararIA());
     const src = delPc ? await delPc.video(trabajo) : await descargar(v.id, trabajo, v.drive);
     const meta = await probe(src);
     if (meta.duration > CONFIG.duracionVideo.maxMinutos * 60) { cerrar('descartado', 'duración fuera de lo configurado'); return 'ok'; }
