@@ -16,8 +16,23 @@ export function resumen(estado, canales, config) {
     if (!dias.has(k)) dias.set(k, { nombre: f(x.en, { weekday: 'long', day: 'numeric', month: 'long' }), huecos: [] });
     dias.get(k).huecos.push({ hora: f(x.en, { hour: 'numeric', minute: '2-digit' }), clip: x.clip });
   }
+  // Videos elegidos: primero los que estan en camino, luego los terminados.
+  const video = (id, v, etapa, nota) => ({
+    id, drive: !!v.drive, titulo: v.titulo || 'Video', canal: v.canal || '', motivo: v.tipo || v.motivo, veces: v.veces || null, etapa, nota: nota || null,
+    clips: clips.filter(c => c.videoId === id).length
+  });
+  const vistos = new Set(), unico = v => !vistos.has(v.id) && vistos.add(v.id);
+  const videos = [
+    ...(estado.pedidos || []).map(v => video(v.id, v, 'descarga')),
+    ...(estado.cola || []).map(v => video(v.id, v, 'cola')),
+    ...(estado.proximos || []).map(v => video(v.id, v, 'cola')),
+    ...Object.entries(estado.videos || {}).filter(([, v]) => v.titulo).sort(([, a], [, b]) => (a.fecha > b.fecha ? -1 : 1)).slice(0, 12)
+      .map(([id, v]) => video(id, v, v.como === 'hecho' ? 'hecho' : 'saltado', v.como === 'hecho' ? null : v.motivo))
+  ].filter(unico);
   return {
+    videos, destino: estado.destino || null,
     repo: /^[\w.-]+\/[\w.-]+$/.test(estado.repo || '') ? estado.repo : null,
+    descargas: { pc: config.descargas === 'pc', espera: (estado.pedidos || []).length },
     actualizado: estado.ultimaVuelta ? f(estado.ultimaVuelta, { dateStyle: 'medium', timeStyle: 'short' }) : null,
     avisos: (estado.avisos || []).filter(a => !a.startsWith('Aún no hay canales')),
     numeros: { agenda: futuros.length, publicados: clips.filter(c => c.estado === 'publicado').length, canales: canales.length },

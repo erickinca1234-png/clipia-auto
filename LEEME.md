@@ -33,8 +33,9 @@ Si no tienes app de Google, sigue `server/CONECTAR-YOUTUBE.md` de tu ClipIA hast
 
 Pasa con frecuencia y depende de YouTube. El sistema lo reintenta solo en cada vuelta. Si el aviso no se quita:
 
-- **Sin usar tu PC:** para videos tuyos o de creadores que te dan permiso, pon los originales en una carpeta de Google Drive compartida como "cualquiera con el enlace" y agrega el enlace de la carpeta como si fuera un canal. Cada video que caiga ahí se convierte en clips.
-- **Usando tu PC:** `1-instalar.bat` y luego `6-automatico-en-mi-pc.bat`. Hace los cortes en segundo plano. Se apaga con el 7.
+- **Con Google Drive, sin usar tu PC:** para videos tuyos o de creadores que te dan permiso, pon los originales en una carpeta de Google Drive compartida como "cualquiera con el enlace" y agrega el enlace de la carpeta como si fuera un canal. Cada video que caiga ahí se convierte en clips.
+- **Tu PC solo descarga (recomendado):** en ClipIA, sección Automático, pulsa "Encender descargas en este PC". Cada 3 horas baja los videos que GitHub pide y se los manda cifrados; los clips se hacen en la nube.
+- **Tu PC hace todo:** `1-instalar.bat` y luego `6-automatico-en-mi-pc.bat`. Hace los cortes en segundo plano. Se apaga con el 7.
 
 Los demás archivos numerados son para usarlo desde el PC; con GitHub no hacen falta.
 

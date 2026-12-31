@@ -14,7 +14,7 @@ fs.writeFileSync(candado, String(process.pid));
 try {
   const conGit = fs.existsSync(path.join(ROOT, '.git')) && git('remote').stdout?.trim();
   const guardarEnGit = () => {
-    git('add', 'datos', 'docs', 'CALENDARIO.md', 'canales.json', 'config.json');
+    git('add', '-A'); // las claves y los videos estan en .gitignore
     if (git('diff', '--cached', '--quiet').status !== 0) git('commit', '-m', 'Calendario al día');
   };
   const traer = () => {

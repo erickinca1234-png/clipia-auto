@@ -14,7 +14,12 @@ window.ClipIAAutomatico = (() => {
 .au .dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px;align-items:start}.au .dia{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .au .dia b::first-letter{text-transform:uppercase}.au .dia b{display:block}.au .hu{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:9px 0 0;font-size:13.5px;overflow-wrap:anywhere}.au .hu .tc{padding-top:2px;white-space:nowrap}
 .au .hu a,.au td a{color:var(--text)}.au small{display:block;color:var(--muted);font-size:12.5px}.au small.g{color:var(--green)}.au small.a{color:var(--amber)}
-.au ol{margin:12px 0 16px;padding-left:20px}.au li{padding:3px 0}.au li.ok{color:var(--green)}.au .avi{background:rgba(255,180,58,.08);border:1px solid rgba(255,180,58,.35);color:#FFDFA8;padding:11px 14px;border-radius:10px;margin-bottom:12px;font-size:14px}.au .rol{overflow-x:auto}`;
+.au ol{margin:12px 0 16px;padding-left:20px}.au li{padding:3px 0}.au li.ok{color:var(--green)}.au .avi{background:rgba(255,180,58,.08);border:1px solid rgba(255,180,58,.35);color:#FFDFA8;padding:11px 14px;border-radius:10px;margin-bottom:12px;font-size:14px}.au .rol{overflow-x:auto}
+.au .dest{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.au .dest img{border-radius:50%}.au .dest div{flex:1;min-width:0}.au .dest b{font-size:18px;overflow-wrap:anywhere}
+.au .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}.au .vid{color:var(--text);text-decoration:none;min-width:0}.au .vid:hover b{color:var(--blue)}
+.au .vid b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;margin:8px 0 2px;overflow-wrap:anywhere}
+.au .min{display:block;position:relative;aspect-ratio:16/9;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;overflow:hidden}.au .min img{width:100%;height:100%;object-fit:cover;display:block}
+.au .min i{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:#070a11;color:var(--text)}.au .min i.g{color:var(--green)}.au .min i.a{color:var(--amber)}.au .min i.r{color:var(--red)}`;
 
   function clip(c) {
     if (!c) return '<span class="muted">Libre</span>';
@@ -24,7 +29,7 @@ window.ClipIAAutomatico = (() => {
   }
 
   function nube(d, o) {
-    if (d.repo) return `<div class="card"><h3>☁️ Trabajando en la nube</h3><p class="muted" style="margin:0 0 14px">GitHub revisa tus canales cada 4 horas, saca los clips y los programa. Tu PC puede estar apagado.${d.actualizado ? ` Última vuelta: ${h(d.actualizado)}` : ''}</p>
+    if (d.repo) return `<div class="card"><h3>☁️ Trabajando en la nube</h3><p class="muted" style="margin:0 0 14px">GitHub revisa tus canales cada 4 horas, saca los clips y los programa.${d.descargas?.pc ? '' : ' Tu PC puede estar apagado.'}${d.actualizado ? ` Última vuelta: ${h(d.actualizado)}` : ''}</p>
       <div class="row" style="flex-wrap:wrap"><a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://github.com/${h(d.repo)}/actions">Ver qué está haciendo</a>${o.montar ? '<button class="btn ghost sm" data-montar>Actualizar la app en GitHub</button>' : ''}</div></div>`;
     if (!o.montar) return '';
     const l = d.local || {};
@@ -35,6 +40,36 @@ window.ClipIAAutomatico = (() => {
       <p class="muted" style="font-size:13px;margin:12px 0 0">Se abre una ventana para entrar a tu GitHub. El permiso de tu YouTube se guarda allí como secreto, sin que nadie lo vea.</p></div>`;
   }
 
+  function descargas(d, o) {
+    if (!d.repo) return '';
+    const x = d.descargas || {};
+    if (x.pc) return `<div class="card"><h3>⬇️ Tu PC descarga, la nube hace el resto</h3><p class="muted" style="margin:0">${x.espera ? `GitHub espera ${x.espera === 1 ? 'un video' : `${x.espera} videos`} de tu PC. Se bajan solos cada 3 horas mientras esté prendido.` : 'Encendido. No falta ningún video por descargar.'}</p>
+      ${o.montar ? '<div class="row" style="flex-wrap:wrap;margin-top:14px"><button class="btn sm" data-desc="encender">Descargar ahora</button><button class="btn danger sm" data-desc="apagar">Apagar</button></div>' : ''}</div>`;
+    return `<div class="card"><h3>⬇️ Descargas</h3><p class="muted" style="margin:0">YouTube suele bloquear a GitHub. Con esto tu PC solo baja los videos y la nube hace los clips, los títulos y la subida.</p>
+      ${o.montar ? '<button class="btn" data-desc="encender" style="margin-top:14px">Encender descargas en este PC</button>' : '<p class="muted" style="margin:8px 0 0">Se enciende desde ClipIA en tu PC, en la sección Automático.</p>'}</div>`;
+  }
+
+  function destino(d) {
+    const c = d.destino || (d.local?.youtube ? { nombre: d.local.youtube, foto: d.local.foto } : null);
+    if (!c) return '<div class="card dest"><div><small>Los clips se suben a</small><b>Tu canal aparece aquí después de la próxima vuelta</b></div></div>';
+    const foto = /^https:\/\//.test(c.foto || '') ? `<img src="${h(c.foto)}" alt="" width="52" height="52" referrerpolicy="no-referrer">` : '';
+    return `<div class="card dest">${foto}<div><small>Los clips se suben a</small><b>${h(c.nombre)}</b></div>${c.id ? `<a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/channel/${encodeURIComponent(c.id)}">Ver mi canal</a>` : ''}</div>`;
+  }
+
+  const ETAPA = { descarga: ['Esperando descarga', 'a'], cola: ['En fila', 'm'], hecho: ['Clips listos', 'g'], saltado: ['No se usó', 'r'] };
+  function videos(d) {
+    const uno = v => {
+      const [t, k] = ETAPA[v.etapa] || [v.etapa, 'm'];
+      const id = encodeURIComponent(v.id), url = v.drive ? `https://drive.google.com/file/d/${id}/view` : `https://www.youtube.com/watch?v=${id}`;
+      return `<a class="vid" href="${url}" target="_blank" rel="noopener"><span class="min">${v.drive ? '' : `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`}<i class="${k}">${h(v.etapa === 'hecho' ? `${v.clips} ${v.clips === 1 ? 'clip listo' : 'clips listos'}` : t)}</i></span>
+        <b>${h(v.titulo)}</b><small>${h(v.canal)} · ${v.motivo === 'viral' ? `viral, ${h(String(v.veces).replace('.', ','))} veces lo normal` : 'video nuevo'}</small>${v.nota ? `<small class="a">${h(v.nota)}</small>` : ''}</a>`;
+    };
+    const vs = d.videos || [], van = vs.filter(v => ['descarga', 'cola'].includes(v.etapa)), ya = vs.filter(v => !van.includes(v));
+    return `<div class="card" id="au-videos"><h3>Videos elegidos</h3><p class="muted" style="margin:0">De estos salen los próximos clips, en este orden.</p>
+      ${van.length ? `<div class="vids">${van.map(uno).join('')}</div>` : '<p class="muted" style="margin:14px 0 0">Todavía no hay videos elegidos. Aparecen después de la próxima vuelta.</p>'}
+      ${ya.length ? `<h3 style="margin:24px 0 0">Ya trabajados</h3><div class="vids">${ya.map(uno).join('')}</div>` : ''}</div>`;
+  }
+
   function pintar(el, d, o) {
     const a = d.ajustes;
     el.className = 'au';
@@ -43,7 +78,7 @@ window.ClipIAAutomatico = (() => {
       <div class="stattile g"><div class="schip">✓</div><div class="snum">${d.numeros.publicados}</div><div class="slabel">Publicados solos</div></div>
       <div class="stattile a"><div class="schip">📺</div><div class="snum">${d.numeros.canales}</div><div class="slabel">Canales vigilados</div></div></div>
     <div data-msg aria-live="polite"></div>${d.avisos.map(x => `<div class="avi">${h(x)}</div>`).join('')}
-    ${nube(d, o)}
+    ${destino(d)}${nube(d, o)}${descargas(d, o)}${videos(d)}
     <form class="card" id="au-canales" data-canales><h3>Canales de donde salen los clips</h3><p class="muted" style="margin:0 0 14px">Se toman sus videos nuevos y los más virales. Puedes pegar varios.</p>
       <label for="au-c">Canales, uno por línea</label><textarea id="au-c" name="texto" required placeholder="@canal1&#10;@canal2"></textarea>
       <div class="campos"><div><label for="au-p">¿Con qué permiso?</label><select id="au-p" name="permiso" required><option value="">Elige una opción</option>${op('propio', 'Es mi canal')}${op('autorizado', 'El dueño me dio permiso')}${op('cc', 'Solo sus videos Creative Commons')}</select></div>
@@ -88,6 +123,7 @@ window.ClipIAAutomatico = (() => {
       for (const k of ['subtitulos', 'traducirAlEspanol', 'emojis', 'tituloEnPantalla', 'finalSuscribete']) v[k] = f[k].checked;
       hacer(e.submitter || e.target.querySelector('.fin .btn'), 'ajustes', v);
     };
+    el.querySelectorAll('[data-desc]').forEach(b => { b.onclick = () => hacer(b, 'descargas', { accion: b.dataset.desc }); });
     el.querySelectorAll('[data-montar]').forEach(b => { b.onclick = () => hacer(b, 'montar', {}); });
   }
   return { pintar };

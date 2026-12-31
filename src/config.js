@@ -15,6 +15,7 @@ for (const d of [DATOS, TMP_DIR, OUTPUT_DIR]) fs.mkdirSync(d, { recursive: true 
 
 const POR_DEFECTO = {
   motor: 'github',
+  descargas: 'nube', // 'pc' = tu PC baja los videos y GitHub hace el resto
   zona: 'America/Bogota',
   horarios: ['12:00', '17:30', '20:30'],
   diasPorDelante: 7,

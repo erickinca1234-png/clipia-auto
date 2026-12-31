@@ -38,3 +38,10 @@ export function porTurnos(listas) {
   }
   return salida;
 }
+
+// Motivo para no usar un video ya consultado, o null si sirve.
+export function rechazo(v, ficha, { minMinutos, maxMinutos }) {
+  if (ficha.duracion && (ficha.duracion < minMinutos * 60 || ficha.duracion > maxMinutos * 60)) return 'duración fuera de lo configurado';
+  if (v.permiso === 'cc' && !/creative commons/i.test(ficha.licencia || '')) return 'no tiene licencia Creative Commons';
+  return null;
+}

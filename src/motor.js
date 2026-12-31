@@ -6,10 +6,11 @@ import { CONFIG, TMP_DIR, OUTPUT_DIR, ARCHIVO_CANALES, ARCHIVO_ESTADO, leerJson,
 import { probe, extractAudio, transcribe, segmentsFromSilence, renderClip, cleanupTmp } from './pipeline.js';
 import { videosDelCanal, fichaDelVideo, descargar, esDrive, normalizarCanal, BloqueoYouTube } from './fuentes.js';
 import { momentos } from './duracion.js';
-import { sirve, videosNuevos, videosVirales, porTurnos } from './eleccion.js';
+import { recibir, nombres } from './traspaso.js';
+import { sirve, videosNuevos, videosVirales, porTurnos, rechazo } from './eleccion.js';
 import { huecosLibres } from './calendario.js';
 import { crearTitulo, etiquetasDe, descripcionDe } from './titulos.js';
-import { credenciales, abrirSesion, subirProgramado, comoEstan, SinPermiso, LimiteDiario } from './youtube.js';
+import { credenciales, abrirSesion, subirProgramado, comoEstan, miCanal, SinPermiso, LimiteDiario } from './youtube.js';
 import { escribirPanel } from './panel.js';
 
 const EN_GITHUB = !!process.env.GITHUB_ACTIONS;
@@ -79,8 +80,8 @@ async function buscarVideos() {
       const antes = estado.canales[url];
       const listos = videos.filter(v => sirve(v, limites));
       const modo = canal.modo || 'ambos';
-      const libre = v => !estado.videos[v.id] && !estado.cola.some(q => q.id === v.id);
-      const conDatos = v => ({ id: v.id, titulo: v.titulo, canal: real, permiso: canal.permiso, drive: esDrive(url), veces: v.veces, intentos: 0 });
+      const libre = v => !estado.videos[v.id] && !estado.cola.some(q => q.id === v.id) && !estado.pedidos?.some(q => q.id === v.id);
+      const conDatos = v => ({ id: v.id, titulo: v.titulo, canal: real, canalUrl: url, permiso: canal.permiso, drive: esDrive(url), veces: v.veces, intentos: 0 });
       // En Drive no hay vistas ni orden por fecha: cuenta todo lo que no se haya trabajado.
       const n = esDrive(url) ? listos.filter(libre) : modo === 'virales' ? [] : videosNuevos(listos, antes?.conocidos).filter(libre);
       nuevos.push(...n.map(v => ({ ...conDatos(v), motivo: 'nuevo' })));
@@ -100,21 +101,23 @@ async function buscarVideos() {
 }
 
 // ---------------------------------------------------------------------------
-async function trabajarVideo(v, sesion) {
+// Lo que la pantalla muestra de cada video elegido
+const datosDe = v => ({ titulo: v.titulo, canal: v.canal, tipo: v.motivo, veces: v.veces, drive: v.drive || undefined });
+
+async function trabajarVideo(v, sesion, delPc = null) {
   const trabajo = `v_${v.id}`;
-  const cerrar = (como, motivo) => { estado.videos[v.id] = { como, motivo, fecha: new Date().toISOString() }; };
+  const cerrar = (como, motivo) => { estado.videos[v.id] = { como, motivo, ...datosDe(v), fecha: new Date().toISOString() }; };
   try {
     decir(`Video (${v.motivo}): ${v.titulo}`);
-    const ficha = await fichaDelVideo(v.id, v.drive);
+    const ficha = delPc ? delPc.ficha : await fichaDelVideo(v.id, v.drive);
     if (v.drive) ficha.canal = v.canal;
-    const { minMinutos, maxMinutos } = CONFIG.duracionVideo;
     if (['is_live', 'is_upcoming', 'post_live'].includes(ficha.estado)) return 'despues';
-    if (ficha.duracion && (ficha.duracion < minMinutos * 60 || ficha.duracion > maxMinutos * 60)) { cerrar('descartado', 'duración fuera de lo configurado'); return 'ok'; }
-    if (v.permiso === 'cc' && !/creative commons/i.test(ficha.licencia)) { cerrar('descartado', 'no tiene licencia Creative Commons'); decir('  Sin licencia Creative Commons: se salta.'); return 'ok'; }
+    const no = rechazo(v, ficha, CONFIG.duracionVideo);
+    if (no) { cerrar('descartado', no); decir(`  Se salta: ${no}.`); return 'ok'; }
 
-    const src = await descargar(v.id, trabajo, v.drive);
+    const src = delPc ? await delPc.video(trabajo) : await descargar(v.id, trabajo, v.drive);
     const meta = await probe(src);
-    if (meta.duration > maxMinutos * 60) { cerrar('descartado', 'duración fuera de lo configurado'); return 'ok'; }
+    if (meta.duration > CONFIG.duracionVideo.maxMinutos * 60) { cerrar('descartado', 'duración fuera de lo configurado'); return 'ok'; }
     decir('  Escuchando el audio…');
     const wav = await extractAudio(src, trabajo);
     let { segments, language, engine } = await transcribe(wav, trabajo);
@@ -208,6 +211,7 @@ async function vuelta() {
   if (token === 'roto') return;
   const sesion = { token };
   if (token) {
+    estado.destino = await miCanal(token).catch(() => null) || estado.destino || null;
     await revisarPublicados(token);
     if (googleRetiene()) {
       sesion.token = null;
@@ -218,6 +222,9 @@ async function vuelta() {
   const huboSesion = !!sesion.token;
 
   const { virales, bloqueo } = await buscarVideos();
+  // Los que siguen, en orden. Se guarda al final, cuando ya se tomaron los de esta vuelta.
+  const siguientes = () => { estado.proximos = virales.filter(v => !estado.videos[v.id]).slice(0, 6).map(v => ({ id: v.id, ...datosDe(v) })); };
+  if (EN_GITHUB && CONFIG.descargas === 'pc') { await conTuPc(virales, sesion, huboSesion); siguientes(); return; }
   let frenado = bloqueo;
   try {
     guardar();
@@ -234,16 +241,59 @@ async function vuelta() {
         v.intentos++;
         avisar(`"${v.titulo}" falló (intento ${v.intentos} de 3): ${String(e.message).slice(-200)}`);
         if (v.intentos < 3) estado.cola.push(v);
-        else estado.videos[v.id] = { como: 'fallido', motivo: String(e.message).slice(-200), fecha: new Date().toISOString() };
+        else estado.videos[v.id] = { como: 'fallido', motivo: String(e.message).slice(-200), ...datosDe(v), fecha: new Date().toISOString() };
       }
       guardar();
     }
     if (!huecos().length) decir('Calendario lleno: no hace falta cortar más por ahora.');
   } finally {
+    siguientes();
     if (frenado) avisar(EN_GITHUB
-      ? 'YouTube no dejó descargar desde GitHub en esta vuelta. Se vuelve a intentar solo cada 4 horas. Si sigue igual, en LEEME.md están las alternativas.'
+      ? 'YouTube no dejó descargar desde GitHub en esta vuelta. Se vuelve a intentar solo cada 4 horas. Para resolverlo, abre ClipIA en tu PC, entra a Automático y enciende las descargas.'
       : 'YouTube frenó las descargas desde tu internet por ahora. Se reintenta solo en la próxima vuelta.');
   }
+}
+
+// GitHub elige y hace lo pesado; tu PC solo entrega los videos pedidos.
+async function conTuPc(virales, sesion, huboSesion) {
+  const { llave } = credenciales() || {};
+  if (!llave) { avisar('Falta la llave de las descargas. Abre ClipIA en tu PC, entra a Automático y enciende las descargas otra vez.'); return; }
+  const activos = new Set(canales.filter(c => c.activo !== false).map(c => normalizarCanal(c.url)));
+  estado.pedidos = (estado.pedidos || []).filter(p => !estado.videos[p.id] && activos.has(p.canalUrl));
+  for (const p of [...estado.pedidos]) {
+    if (!huecos().length || (huboSesion && !sesion.token)) break;
+    const n = nombres(p.id), hoja = path.join(TMP_DIR, `v_${p.id}-ficha.json`);
+    try {
+      if (!await recibir(estado.repo, n.ficha, hoja, llave)) continue; // tu PC aun no lo manda
+      const ficha = JSON.parse(fs.readFileSync(hoja, 'utf8'));
+      if (ficha.error) { estado.videos[p.id] = { como: 'fallido', motivo: ficha.error, ...datosDe(p), fecha: new Date().toISOString() }; decir(`"${p.titulo}": ${ficha.error}`); } else {
+        const r = await trabajarVideo(p, sesion, {
+          ficha, video: async trabajo => {
+            const f = path.join(TMP_DIR, `${trabajo}-src.mp4`);
+            if (!await recibir(estado.repo, n.video, f, llave)) throw new Error('Falta el archivo de video.');
+            return f;
+          }
+        });
+        if (r === 'despues') estado.cola.push(p);
+      }
+      estado.pedidos = estado.pedidos.filter(x => x.id !== p.id);
+    } catch (e) {
+      p.intentos++;
+      avisar(`"${p.titulo}" falló (intento ${p.intentos} de 3): ${String(e.message).slice(-200)}`);
+      if (p.intentos >= 3) { estado.videos[p.id] = { como: 'fallido', motivo: String(e.message).slice(-200), ...datosDe(p), fecha: new Date().toISOString() }; estado.pedidos = estado.pedidos.filter(x => x.id !== p.id); }
+    }
+    guardar();
+  }
+  while (estado.pedidos.length < 3 && huecos().length > estado.pedidos.length * CONFIG.clipsPorVideo) {
+    const v = estado.cola.shift() || virales.shift();
+    if (!v) break;
+    // los apuntados por una version anterior no traian el enlace del canal
+    v.canalUrl ||= Object.keys(estado.canales).find(u => estado.canales[u].nombre === v.canal);
+    if (!activos.has(v.canalUrl)) continue;
+    estado.pedidos.push({ ...v, pedido: new Date().toISOString() });
+    decir(`Pedido a tu PC: ${v.titulo}`);
+  }
+  if (estado.pedidos.some(p => Date.now() - new Date(p.pedido) > DIA)) avisar('Tu PC lleva más de un día sin entregar los videos que faltan. Déjalo prendido un rato para que siga.');
 }
 
 function limpiar() {

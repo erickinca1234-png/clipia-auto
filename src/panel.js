@@ -22,19 +22,10 @@ export function escribirPanel(estado, canales) {
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css"><style>nav a.item{text-decoration:none}html{scroll-behavior:smooth}</style></head><body>
 <div id="app"><nav><div class="brandmark" style="padding:0 12px 18px"><span class="dot"></span> ClipIA</div>
-<a class="item" href="#au-canales">📺 Canales</a><a class="item" href="#au-opciones">◧ Opciones</a><a class="item" href="#au-calendario">📅 Calendario</a></nav>
-<main><div class="head"><div><h2>Clips automáticos</h2><p class="muted" style="margin:4px 0 0;font-size:14px">De tus canales a tu YouTube, sin tocar nada.</p></div></div><div id="pantalla"></div><footer class="muted" style="font-size:13px">ClipIA convierte videos largos en clips verticales con subtítulos y los programa en el canal de YouTube que su dueño conecta. <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de servicio</a></footer></main></div>
-<script src="automatico.js"></script><script>
-const D=${datos};
-ClipIAAutomatico.pintar(document.getElementById("pantalla"),D,{guardar(que,v){
-  if(!D.repo)throw new Error("Esta copia todavía no está en GitHub. Súbela desde ClipIA, en la sección Automático.");
-  const P={propio:"es mi canal",autorizado:"el dueño me dio permiso",cc:"solo videos Creative Commons"},M={ambos:"nuevos y virales",nuevos:"solo los nuevos",virales:"solo los más virales"};
-  const t=que==="ajustes"?"Ajustes":"Canales";
-  const b=que==="ajustes"?"### Ajustes\\n\\n"+JSON.stringify(v):"### Canales\\n\\n"+v.texto.trim()+"\\n\\n### Permiso\\n\\n"+(P[v.permiso]||"")+"\\n\\n### Videos\\n\\n"+(M[v.modo]||"")+"\\n\\n### Qué hacer\\n\\n"+v.accion;
-  location.href="https://github.com/"+D.repo+"/issues/new?title="+t+"&body="+encodeURIComponent(b);
-  return{mensaje:"Se abrió GitHub con el cambio escrito. Pulsa «Create» para guardarlo. Esta página se actualiza en unos minutos."};
-}});
-</script></body></html>
+<a class="item" href="#au-canales">📺 Canales</a><a class="item" href="#au-videos">🎬 Videos</a><a class="item" href="#au-opciones">◧ Opciones</a><a class="item" href="#au-calendario">📅 Calendario</a></nav>
+<main><div class="head"><div><h2>Clips automáticos</h2><p class="muted" style="margin:4px 0 0;font-size:14px">De tus canales a tu YouTube, sin tocar nada.</p></div></div><div id="llave"></div><div id="pantalla"></div><footer class="muted" style="font-size:13px">ClipIA convierte videos largos en clips verticales con subtítulos y los programa en el canal de YouTube que su dueño conecta. <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de servicio</a></footer></main></div>
+<script>window.DATOS=${datos}</script><script src="automatico.js"></script><script src="nube.js"></script>
+</body></html>
 `;
   fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'docs', 'index.html'), html);

@@ -65,6 +65,13 @@ export async function subirProgramado(token, { archivo, titulo, descripcion, eti
   return d.id;
 }
 
+// A que canal se suben los clips, para mostrarlo en pantalla.
+export async function miCanal(token) {
+  const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+  const c = (await r.json().catch(() => null))?.items?.[0];
+  return c ? { id: c.id, nombre: c.snippet?.title || '', foto: c.snippet?.thumbnails?.default?.url || '' } : null;
+}
+
 // { idDeYoutube: 'public' | 'private' | 'unlisted' }. Los borrados no aparecen.
 export async function comoEstan(token, ids) {
   const salida = {};
