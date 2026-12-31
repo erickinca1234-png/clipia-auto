@@ -267,6 +267,15 @@
       "canal": "Andresitow",
       "tipo": "nuevo",
       "fecha": "2026-12-31T20:25:40.026Z"
+    },
+    "na2m6ygjOjY": {
+      "como": "hecho",
+      "motivo": "3 clips",
+      "titulo": "LOOKING FOR THE PERFECT 2v2 😍 | Puerto Rico 🇵🇷",
+      "canal": "lebriah",
+      "tipo": "viral",
+      "veces": 6.4,
+      "fecha": "2026-12-31T20:45:46.087Z"
     }
   },
   "clips": [
@@ -407,6 +416,75 @@
       "hasta": 1941,
       "masRepetido": true,
       "youtubeId": "FNqwj3_CFTk"
+    },
+    {
+      "id": "v_na2m6ygjOjY-01",
+      "titulo": "Buscando el 2 o 2 perfecto en Puerto Rico",
+      "archivo": "v_na2m6ygjOjY-01.mp4",
+      "publicar": "2027-01-02T22:30:00.000Z",
+      "estado": "programado",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "buscando",
+        "perfecto"
+      ],
+      "descripcion": "Buscando el 2 o 2 perfecto en Puerto Rico\n\nVideo completo: \"BUSCANDO EL 2 PA 2 PERFECTO 😍 | Puerto rico 🇵🇷\" de lebriah\nhttps://youtu.be/na2m6ygjOjY?t=884\n\n#shorts #viral #buscando #perfecto",
+      "videoId": "na2m6ygjOjY",
+      "videoTitulo": "BUSCANDO EL 2 PA 2 PERFECTO 😍 | Puerto rico 🇵🇷",
+      "canal": "lebriah",
+      "motivo": "viral",
+      "veces": 6.4,
+      "desde": 884,
+      "hasta": 944,
+      "masRepetido": true,
+      "youtubeId": "XWEcm7AIAOk"
+    },
+    {
+      "id": "v_na2m6ygjOjY-02",
+      "titulo": "Buscando el 2 puro perfecto",
+      "archivo": "v_na2m6ygjOjY-02.mp4",
+      "publicar": "2027-01-03T01:30:00.000Z",
+      "estado": "programado",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "buscando",
+        "perfecto"
+      ],
+      "descripcion": "Buscando el 2 puro perfecto\n\nVideo completo: \"BUSCANDO EL 2 PA 2 PERFECTO 😍 | Puerto rico 🇵🇷\" de lebriah\nhttps://youtu.be/na2m6ygjOjY?t=2033\n\n#shorts #viral #buscando #perfecto",
+      "videoId": "na2m6ygjOjY",
+      "videoTitulo": "BUSCANDO EL 2 PA 2 PERFECTO 😍 | Puerto rico 🇵🇷",
+      "canal": "lebriah",
+      "motivo": "viral",
+      "veces": 6.4,
+      "desde": 2033,
+      "hasta": 2093,
+      "masRepetido": true,
+      "youtubeId": "GeMHwhLTIsI"
+    },
+    {
+      "id": "v_na2m6ygjOjY-03",
+      "titulo": "Buscando el 2 en 2 perfecto en Puerto Rico",
+      "archivo": "v_na2m6ygjOjY-03.mp4",
+      "publicar": "2027-01-03T17:00:00.000Z",
+      "estado": "programado",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "buscando",
+        "perfecto"
+      ],
+      "descripcion": "Buscando el 2 en 2 perfecto en Puerto Rico\n\nVideo completo: \"BUSCANDO EL 2 PA 2 PERFECTO 😍 | Puerto rico 🇵🇷\" de lebriah\nhttps://youtu.be/na2m6ygjOjY?t=2655\n\n#shorts #viral #buscando #perfecto",
+      "videoId": "na2m6ygjOjY",
+      "videoTitulo": "BUSCANDO EL 2 PA 2 PERFECTO 😍 | Puerto rico 🇵🇷",
+      "canal": "lebriah",
+      "motivo": "viral",
+      "veces": 6.4,
+      "desde": 2655,
+      "hasta": 2715,
+      "masRepetido": true,
+      "youtubeId": "nSVUlPVM23Y"
     }
   ],
   "ultimaVuelta": "2026-12-31T19:31:07.288Z",
@@ -417,20 +495,7 @@
     "nombre": "Consmit",
     "foto": "https://yt3.ggpht.com/db2VkA25bThh9j22aJQfT-YMbkAXLTWXp20VBt1-YVWnd9hpK_ccNgP24wclZzPQtLAS9BeY=s88-c-k-c0x00ffffff-no-rj"
   },
-  "pedidos": [
-    {
-      "id": "na2m6ygjOjY",
-      "titulo": "LOOKING FOR THE PERFECT 2v2 😍 | Puerto Rico 🇵🇷",
-      "canal": "lebriah",
-      "canalUrl": "https://www.youtube.com/@lebriah",
-      "permiso": "autorizado",
-      "drive": false,
-      "veces": 6.4,
-      "intentos": 0,
-      "motivo": "viral",
-      "pedido": "2026-12-31T19:12:29.821Z"
-    }
-  ],
+  "pedidos": [],
   "proximos": [
     {
       "id": "-AlxjoabaJk",

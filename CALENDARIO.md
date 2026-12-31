@@ -1,6 +1,6 @@
 # Calendario de clips
 
-Actualizado: 31/12/2026, 3:28 p. m.
+Actualizado: 31/12/2026, 3:45 p. m.
 
 ## Lo que viene
 
@@ -12,3 +12,6 @@ Actualizado: 31/12/2026, 3:28 p. m.
 | vie, 1 de ene, 5:30 p. m. | [¿Viajarás hasta España solo para acompañar a tu crush?](https://youtu.be/EZnX7cDEHxo) | Andresitow | Programado |
 | vie, 1 de ene, 8:30 p. m. | [La verdad que me gusta en Aris](https://youtu.be/d2MjdgWZkfs) | Andresitow | Programado |
 | sáb, 2 de ene, 12:00 p. m. | [El secreto para que tus hijos te elijan](https://youtu.be/FNqwj3_CFTk) | Andresitow | Programado |
+| sáb, 2 de ene, 5:30 p. m. | [Buscando el 2 o 2 perfecto en Puerto Rico](https://youtu.be/XWEcm7AIAOk) | lebriah | Programado |
+| sáb, 2 de ene, 8:30 p. m. | [Buscando el 2 puro perfecto](https://youtu.be/GeMHwhLTIsI) | lebriah | Programado |
+| dom, 3 de ene, 12:00 p. m. | [Buscando el 2 en 2 perfecto en Puerto Rico](https://youtu.be/nSVUlPVM23Y) | lebriah | Programado |
