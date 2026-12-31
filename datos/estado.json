@@ -3,7 +3,9 @@
   "cola": [],
   "videos": {},
   "clips": [],
-  "ultimaVuelta": "2026-12-31T17:24:01.017Z",
-  "avisos": [],
+  "ultimaVuelta": "2026-12-31T18:10:46.524Z",
+  "avisos": [
+    "Google venció o quitó el permiso para subir a tu canal. Abre EMPEZAR.bat y conecta de nuevo. Si te pasa cada 7 días, tu app de Google sigue en \"Pruebas\": pásala a \"En producción\"."
+  ],
   "repo": "erickinca1234-png/clipia-auto"
 }
