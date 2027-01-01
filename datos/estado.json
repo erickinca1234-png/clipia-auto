@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2026-12-31T23:40:04.102Z"
+      "revisado": "2027-01-01T01:26:52.783Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,7 +247,7 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2026-12-31T23:40:05.779Z"
+      "revisado": "2027-01-01T01:26:54.546Z"
     }
   },
   "cola": [],
@@ -285,6 +285,15 @@
       "tipo": "viral",
       "veces": 6.2,
       "fecha": "2026-12-31T23:51:54.654Z"
+    },
+    "DdgWjCCv6UA": {
+      "como": "hecho",
+      "motivo": "1 clips",
+      "titulo": "RATING THE BEST KISS",
+      "canal": "Andresitow",
+      "tipo": "viral",
+      "veces": 7.3,
+      "fecha": "2027-01-01T01:33:23.783Z"
     }
   },
   "clips": [
@@ -544,6 +553,30 @@
       "hasta": 1990,
       "masRepetido": true,
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
+    },
+    {
+      "id": "v_DdgWjCCv6UA-01",
+      "titulo": "El Mejor Beso De Todo?",
+      "archivo": "v_DdgWjCCv6UA-01.mp4",
+      "publicar": "2027-01-04T17:00:00.000Z",
+      "estado": "sin_subir",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "calificando",
+        "mejor",
+        "beso"
+      ],
+      "descripcion": "El Mejor Beso De Todo?\n\nVideo completo: \"CALIFICANDO EL MEJOR BESO\" de Andresitow\nhttps://youtu.be/DdgWjCCv6UA?t=1378\n\n#shorts #viral #calificando #mejor #beso",
+      "videoId": "DdgWjCCv6UA",
+      "videoTitulo": "CALIFICANDO EL MEJOR BESO",
+      "canal": "Andresitow",
+      "motivo": "viral",
+      "veces": 7.3,
+      "desde": 1379,
+      "hasta": 1439,
+      "masRepetido": true,
+      "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
   "ultimaVuelta": "2026-12-31T23:51:56.459Z",
@@ -557,18 +590,6 @@
     "foto": "https://yt3.ggpht.com/db2VkA25bThh9j22aJQfT-YMbkAXLTWXp20VBt1-YVWnd9hpK_ccNgP24wclZzPQtLAS9BeY=s88-c-k-c0x00ffffff-no-rj"
   },
   "pedidos": [
-    {
-      "id": "DdgWjCCv6UA",
-      "titulo": "RATING THE BEST KISS",
-      "canal": "Andresitow",
-      "canalUrl": "https://www.youtube.com/@andresitow",
-      "permiso": "autorizado",
-      "drive": false,
-      "veces": 7.3,
-      "intentos": 0,
-      "motivo": "viral",
-      "pedido": "2026-12-31T20:47:50.031Z"
-    },
     {
       "id": "B9yXKLW7yjk",
       "titulo": "Pop the balloon or find love 😍 | Episode 2",

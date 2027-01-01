@@ -1,6 +1,6 @@
 # Calendario de clips
 
-Actualizado: 31/12/2026, 6:51 p. m.
+Actualizado: 31/12/2026, 8:33 p. m.
 
 > **Aviso:** YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded).
 
@@ -8,7 +8,6 @@ Actualizado: 31/12/2026, 6:51 p. m.
 
 | Cuándo | Clip | Canal | Estado |
 |---|---|---|---|
-| jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Programado |
 | vie, 1 de ene, 12:00 p. m. | [La edad minima para estar con un hombre en Latinoamerica](https://youtu.be/EguTz42yWRs) | lebriah | Programado |
 | vie, 1 de ene, 5:30 p. m. | [¿Viajarás hasta España solo para acompañar a tu crush?](https://youtu.be/EZnX7cDEHxo) | Andresitow | Programado |
 | vie, 1 de ene, 8:30 p. m. | [La verdad que me gusta en Aris](https://youtu.be/d2MjdgWZkfs) | Andresitow | Programado |
@@ -18,9 +17,11 @@ Actualizado: 31/12/2026, 6:51 p. m.
 | dom, 3 de ene, 12:00 p. m. | [Buscando el 2 en 2 perfecto en Puerto Rico](https://youtu.be/nSVUlPVM23Y) | lebriah | Programado |
 | dom, 3 de ene, 5:30 p. m. | [No Le Explotaste al Globo](https://youtu.be/dpnv0YIeTYU) | lebriah | Programado |
 | dom, 3 de ene, 8:30 p. m. | ¿Macho o No Hay Macho? | lebriah | Listo, sin subir |
+| lun, 4 de ene, 12:00 p. m. | El Mejor Beso De Todo? | Andresitow | Listo, sin subir |
 
 ## Lo que ya pasó
 
 | Cuándo | Clip | Canal | Estado |
 |---|---|---|---|
+| jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Programado |
 | jue, 31 de dic, 5:30 p. m. | [LA RELACIÓN QUE TERMINÓ CON UN TIRO: ME TIEMO A LEY](https://youtu.be/kKHbr-KG7eE) | lebriah | Publicado |
