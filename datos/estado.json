@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2027-01-01T12:50:33.644Z"
+      "revisado": "2027-01-01T22:16:48.641Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,7 +247,7 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2027-01-01T12:50:35.169Z"
+      "revisado": "2027-01-01T22:16:49.882Z"
     }
   },
   "cola": [],
@@ -366,7 +366,7 @@
       "titulo": "La edad minima para estar con un hombre en Latinoamerica",
       "archivo": "v_pewOlNszxV0-03.mp4",
       "publicar": "2027-01-01T17:00:00.000Z",
-      "estado": "programado",
+      "estado": "publicado",
       "etiquetas": [
         "shorts",
         "viral",
@@ -646,10 +646,8 @@
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
-  "ultimaVuelta": "2027-01-01T13:02:54.849Z",
-  "avisos": [
-    "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
-  ],
+  "ultimaVuelta": "2027-01-01T22:16:50.372Z",
+  "avisos": [],
   "repo": "erickinca1234-png/clipia-auto",
   "destino": {
     "id": "UC8MBrwplqHd8174_j7b8nZQ",
@@ -696,13 +694,6 @@
   ],
   "proximos": [
     {
-      "id": "Cnl3o0uBloQ",
-      "titulo": "WESTCOL VS 100 WOMEN",
-      "canal": "Andresitow",
-      "tipo": "viral",
-      "veces": 6.1
-    },
-    {
       "id": "6eb_MpvnEQ0",
       "titulo": "EXPLOTA EL GLOBO O ENCUENTRA EL AMOR ❤️ | Episodio 9",
       "canal": "lebriah",
@@ -710,11 +701,11 @@
       "veces": 2.3
     },
     {
-      "id": "yuDvjr1Az-g",
-      "titulo": "LUKAS URKIJO VS 20 WOMEN",
+      "id": "Cnl3o0uBloQ",
+      "titulo": "WESTCOL VS 100 WOMEN",
       "canal": "Andresitow",
       "tipo": "viral",
-      "veces": 5
+      "veces": 6.1
     },
     {
       "id": "ghRVcgsGuEA",
@@ -724,11 +715,11 @@
       "veces": 2.1
     },
     {
-      "id": "aJ1f4C1vF-A",
-      "titulo": "KISS OR CLOTHES? 😳 with BEER PONG!",
+      "id": "yuDvjr1Az-g",
+      "titulo": "LUKAS URKIJO VS 20 WOMEN",
       "canal": "Andresitow",
       "tipo": "viral",
-      "veces": 4.9
+      "veces": 5
     },
     {
       "id": "15sfMcHsRGc",
@@ -736,6 +727,13 @@
       "canal": "lebriah",
       "tipo": "viral",
       "veces": 2
+    },
+    {
+      "id": "aJ1f4C1vF-A",
+      "titulo": "KISS OR CLOTHES? 😳 with BEER PONG!",
+      "canal": "Andresitow",
+      "tipo": "viral",
+      "veces": 4.9
     }
   ],
   "arreglo": 1
