@@ -613,7 +613,7 @@
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
-  "ultimaVuelta": "2027-01-01T01:33:25.807Z",
+  "ultimaVuelta": "2027-01-01T02:41:29.047Z",
   "avisos": [
     "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
   ],
@@ -647,6 +647,18 @@
       "intentos": 0,
       "motivo": "viral",
       "pedido": "2027-01-01T01:33:25.807Z"
+    },
+    {
+      "id": "mC6RNN-_BQY",
+      "titulo": "100 HOMBRES VS 100 MUJERES EN BUSCA EL AMOR",
+      "canal": "lebriah",
+      "canalUrl": "https://www.youtube.com/@lebriah",
+      "permiso": "autorizado",
+      "drive": false,
+      "veces": 2.6,
+      "intentos": 0,
+      "motivo": "viral",
+      "pedido": "2027-01-01T02:41:29.047Z"
     }
   ],
   "proximos": [
@@ -658,8 +670,8 @@
       "veces": 6.1
     },
     {
-      "id": "mC6RNN-_BQY",
-      "titulo": "100 HOMBRES VS 100 MUJERES EN BUSCA EL AMOR",
+      "id": "auNp1LpGrLI",
+      "titulo": "MRSTIVEN VS 33 WOMEN ❤️",
       "canal": "lebriah",
       "tipo": "viral",
       "veces": 2.6
@@ -672,11 +684,11 @@
       "veces": 5
     },
     {
-      "id": "auNp1LpGrLI",
-      "titulo": "MRSTIVEN VS 33 WOMEN ❤️",
+      "id": "6eb_MpvnEQ0",
+      "titulo": "EXPLOTA EL GLOBO O ENCUENTRA EL AMOR ❤️ | Episodio 9",
       "canal": "lebriah",
       "tipo": "viral",
-      "veces": 2.6
+      "veces": 2.3
     },
     {
       "id": "aJ1f4C1vF-A",
@@ -686,11 +698,11 @@
       "veces": 4.9
     },
     {
-      "id": "6eb_MpvnEQ0",
-      "titulo": "EXPLOTA EL GLOBO O ENCUENTRA EL AMOR ❤️ | Episodio 9",
+      "id": "ghRVcgsGuEA",
+      "titulo": "MASTER SHIFU VS 33 WOMEN ❤️ | Mexico 🇲🇽",
       "canal": "lebriah",
       "tipo": "viral",
-      "veces": 2.3
+      "veces": 2.1
     }
   ],
   "arreglo": 1
