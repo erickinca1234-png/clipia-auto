@@ -1,6 +1,6 @@
 # Calendario de clips
 
-Actualizado: 31/12/2026, 8:33 p. m.
+Actualizado: 31/12/2026, 9:41 p. m.
 
 > **Aviso:** YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded).
 
@@ -18,10 +18,11 @@ Actualizado: 31/12/2026, 8:33 p. m.
 | dom, 3 de ene, 5:30 p. m. | [No Le Explotaste al Globo](https://youtu.be/dpnv0YIeTYU) | lebriah | Programado |
 | dom, 3 de ene, 8:30 p. m. | ¿Macho o No Hay Macho? | lebriah | Listo, sin subir |
 | lun, 4 de ene, 12:00 p. m. | El Mejor Beso De Todo? | Andresitow | Listo, sin subir |
+| lun, 4 de ene, 5:30 p. m. | Dale Amores A Ver | lebriah | Listo, sin subir |
 
 ## Lo que ya pasó
 
 | Cuándo | Clip | Canal | Estado |
 |---|---|---|---|
-| jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Programado |
+| jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Publicado |
 | jue, 31 de dic, 5:30 p. m. | [LA RELACIÓN QUE TERMINÓ CON UN TIRO: ME TIEMO A LEY](https://youtu.be/kKHbr-KG7eE) | lebriah | Publicado |

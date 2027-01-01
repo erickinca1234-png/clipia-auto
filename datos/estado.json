@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2027-01-01T01:26:52.783Z"
+      "revisado": "2027-01-01T02:33:20.028Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,7 +247,7 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2027-01-01T01:26:54.546Z"
+      "revisado": "2027-01-01T02:33:21.550Z"
     }
   },
   "cola": [],
@@ -294,6 +294,15 @@
       "tipo": "viral",
       "veces": 7.3,
       "fecha": "2027-01-01T01:33:23.783Z"
+    },
+    "B9yXKLW7yjk": {
+      "como": "hecho",
+      "motivo": "1 clips",
+      "titulo": "Pop the balloon or find love 😍 | Episode 2",
+      "canal": "lebriah",
+      "tipo": "viral",
+      "veces": 3.8,
+      "fecha": "2027-01-01T02:41:27.243Z"
     }
   },
   "clips": [
@@ -325,7 +334,7 @@
       "titulo": "LEBRIAH DESNUDA",
       "archivo": "v_pewOlNszxV0-02.mp4",
       "publicar": "2027-01-01T01:30:00.000Z",
-      "estado": "programado",
+      "estado": "publicado",
       "etiquetas": [
         "shorts",
         "viral",
@@ -577,6 +586,31 @@
       "hasta": 1439,
       "masRepetido": true,
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
+    },
+    {
+      "id": "v_B9yXKLW7yjk-01",
+      "titulo": "Dale Amores A Ver",
+      "archivo": "v_B9yXKLW7yjk-01.mp4",
+      "publicar": "2027-01-04T22:30:00.000Z",
+      "estado": "sin_subir",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "explota",
+        "globo",
+        "encuentra",
+        "amor"
+      ],
+      "descripcion": "Dale Amores A Ver\n\nVideo completo: \"EXPLOTA EL GLOBO O ENCUENTRA EL AMOR 😍 | Episodio 2\" de lebriah\nhttps://youtu.be/B9yXKLW7yjk?t=1330\n\n#shorts #viral #explota #globo #encuentra #amor",
+      "videoId": "B9yXKLW7yjk",
+      "videoTitulo": "EXPLOTA EL GLOBO O ENCUENTRA EL AMOR 😍 | Episodio 2",
+      "canal": "lebriah",
+      "motivo": "viral",
+      "veces": 3.8,
+      "desde": 1330,
+      "hasta": 1390,
+      "masRepetido": true,
+      "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
   "ultimaVuelta": "2027-01-01T01:33:25.807Z",
@@ -590,18 +624,6 @@
     "foto": "https://yt3.ggpht.com/db2VkA25bThh9j22aJQfT-YMbkAXLTWXp20VBt1-YVWnd9hpK_ccNgP24wclZzPQtLAS9BeY=s88-c-k-c0x00ffffff-no-rj"
   },
   "pedidos": [
-    {
-      "id": "B9yXKLW7yjk",
-      "titulo": "Pop the balloon or find love 😍 | Episode 2",
-      "canal": "lebriah",
-      "canalUrl": "https://www.youtube.com/@lebriah",
-      "permiso": "autorizado",
-      "drive": false,
-      "veces": 3.8,
-      "intentos": 0,
-      "motivo": "viral",
-      "pedido": "2026-12-31T20:47:50.033Z"
-    },
     {
       "id": "t3H5DnhQivE",
       "titulo": "20 MEN VS 1 ARTIST: YERIMUA 🇲🇽",
