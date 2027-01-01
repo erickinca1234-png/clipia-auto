@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2027-01-01T02:33:20.028Z"
+      "revisado": "2027-01-01T12:50:33.644Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,7 +247,7 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2027-01-01T02:33:21.550Z"
+      "revisado": "2027-01-01T12:50:35.169Z"
     }
   },
   "cola": [],
@@ -303,6 +303,15 @@
       "tipo": "viral",
       "veces": 3.8,
       "fecha": "2027-01-01T02:41:27.243Z"
+    },
+    "t3H5DnhQivE": {
+      "como": "hecho",
+      "motivo": "1 clips",
+      "titulo": "20 MEN VS 1 ARTIST: YERIMUA 🇲🇽",
+      "canal": "lebriah",
+      "tipo": "viral",
+      "veces": 3,
+      "fecha": "2027-01-01T13:02:53.403Z"
     }
   },
   "clips": [
@@ -611,6 +620,30 @@
       "hasta": 1390,
       "masRepetido": true,
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
+    },
+    {
+      "id": "v_t3H5DnhQivE-01",
+      "titulo": "Tres Millones Por Qué?",
+      "archivo": "v_t3H5DnhQivE-01.mp4",
+      "publicar": "2027-01-05T01:30:00.000Z",
+      "estado": "sin_subir",
+      "etiquetas": [
+        "shorts",
+        "viral",
+        "hombres",
+        "artista",
+        "yerimua"
+      ],
+      "descripcion": "Tres Millones Por Qué?\n\nVideo completo: \"20 HOMBRES VS 1 ARTISTA: YERIMUA 🇲🇽\" de lebriah\nhttps://youtu.be/t3H5DnhQivE?t=2285\n\n#shorts #viral #hombres #artista #yerimua",
+      "videoId": "t3H5DnhQivE",
+      "videoTitulo": "20 HOMBRES VS 1 ARTISTA: YERIMUA 🇲🇽",
+      "canal": "lebriah",
+      "motivo": "viral",
+      "veces": 3,
+      "desde": 2286,
+      "hasta": 2346,
+      "masRepetido": true,
+      "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
   "ultimaVuelta": "2027-01-01T02:41:29.047Z",
@@ -624,18 +657,6 @@
     "foto": "https://yt3.ggpht.com/db2VkA25bThh9j22aJQfT-YMbkAXLTWXp20VBt1-YVWnd9hpK_ccNgP24wclZzPQtLAS9BeY=s88-c-k-c0x00ffffff-no-rj"
   },
   "pedidos": [
-    {
-      "id": "t3H5DnhQivE",
-      "titulo": "20 MEN VS 1 ARTIST: YERIMUA 🇲🇽",
-      "canal": "lebriah",
-      "canalUrl": "https://www.youtube.com/@lebriah",
-      "permiso": "autorizado",
-      "drive": false,
-      "veces": 3,
-      "intentos": 0,
-      "motivo": "viral",
-      "pedido": "2026-12-31T23:51:56.458Z"
-    },
     {
       "id": "l3IPnwuMMU0",
       "titulo": "ETERVIDOS VS 33 WOMEN ❤️",

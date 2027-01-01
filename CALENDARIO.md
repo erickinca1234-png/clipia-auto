@@ -1,6 +1,6 @@
 # Calendario de clips
 
-Actualizado: 31/12/2026, 9:41 p. m.
+Actualizado: 1/01/2027, 8:02 a. m.
 
 > **Aviso:** YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded).
 
@@ -19,6 +19,7 @@ Actualizado: 31/12/2026, 9:41 p. m.
 | dom, 3 de ene, 8:30 p. m. | ¿Macho o No Hay Macho? | lebriah | Listo, sin subir |
 | lun, 4 de ene, 12:00 p. m. | El Mejor Beso De Todo? | Andresitow | Listo, sin subir |
 | lun, 4 de ene, 5:30 p. m. | Dale Amores A Ver | lebriah | Listo, sin subir |
+| lun, 4 de ene, 8:30 p. m. | Tres Millones Por Qué? | lebriah | Listo, sin subir |
 
 ## Lo que ya pasó
 
