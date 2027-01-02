@@ -1,13 +1,13 @@
 # Calendario de clips
 
-Actualizado: 1/01/2027, 5:16 p. m.
+Actualizado: 2/01/2027, 1:11 a. m.
+
+> **Aviso:** Tu PC lleva más de un día sin entregar los videos que faltan. Déjalo prendido un rato para que siga.
 
 ## Lo que viene
 
 | Cuándo | Clip | Canal | Estado |
 |---|---|---|---|
-| vie, 1 de ene, 5:30 p. m. | [¿Viajarás hasta España solo para acompañar a tu crush?](https://youtu.be/EZnX7cDEHxo) | Andresitow | Programado |
-| vie, 1 de ene, 8:30 p. m. | [La verdad que me gusta en Aris](https://youtu.be/d2MjdgWZkfs) | Andresitow | Programado |
 | sáb, 2 de ene, 12:00 p. m. | [El secreto para que tus hijos te elijan](https://youtu.be/FNqwj3_CFTk) | Andresitow | Programado |
 | sáb, 2 de ene, 5:30 p. m. | [Buscando el 2 o 2 perfecto en Puerto Rico](https://youtu.be/XWEcm7AIAOk) | lebriah | Programado |
 | sáb, 2 de ene, 8:30 p. m. | [Buscando el 2 puro perfecto](https://youtu.be/GeMHwhLTIsI) | lebriah | Programado |
@@ -22,6 +22,8 @@ Actualizado: 1/01/2027, 5:16 p. m.
 
 | Cuándo | Clip | Canal | Estado |
 |---|---|---|---|
+| vie, 1 de ene, 8:30 p. m. | [La verdad que me gusta en Aris](https://youtu.be/d2MjdgWZkfs) | Andresitow | Publicado |
+| vie, 1 de ene, 5:30 p. m. | [¿Viajarás hasta España solo para acompañar a tu crush?](https://youtu.be/EZnX7cDEHxo) | Andresitow | Publicado |
 | vie, 1 de ene, 12:00 p. m. | [La edad minima para estar con un hombre en Latinoamerica](https://youtu.be/EguTz42yWRs) | lebriah | Publicado |
 | jue, 31 de dic, 8:30 p. m. | [LEBRIAH DESNUDA](https://youtu.be/pfPasMik69A) | lebriah | Publicado |
 | jue, 31 de dic, 5:30 p. m. | [LA RELACIÓN QUE TERMINÓ CON UN TIRO: ME TIEMO A LEY](https://youtu.be/kKHbr-KG7eE) | lebriah | Publicado |

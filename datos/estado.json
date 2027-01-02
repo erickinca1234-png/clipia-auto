@@ -122,7 +122,7 @@
         "D2oKLfnGgcM",
         "V8lwRFurO1c"
       ],
-      "revisado": "2027-01-01T22:16:48.641Z"
+      "revisado": "2027-01-02T06:11:04.992Z"
     },
     "https://www.youtube.com/@andresitow": {
       "nombre": "Andresitow",
@@ -247,7 +247,7 @@
         "5VGikt4YKjw",
         "chllCFXJhHE"
       ],
-      "revisado": "2027-01-01T22:16:49.882Z"
+      "revisado": "2027-01-02T06:11:06.629Z"
     }
   },
   "cola": [],
@@ -389,7 +389,7 @@
       "titulo": "¿Viajarás hasta España solo para acompañar a tu crush?",
       "archivo": "v_Bk2Zq1tG3jA-01.mp4",
       "publicar": "2027-01-01T22:30:00.000Z",
-      "estado": "programado",
+      "estado": "publicado",
       "etiquetas": [
         "shorts",
         "viral",
@@ -412,7 +412,7 @@
       "titulo": "La verdad que me gusta en Aris",
       "archivo": "v_Bk2Zq1tG3jA-02.mp4",
       "publicar": "2027-01-02T01:30:00.000Z",
-      "estado": "programado",
+      "estado": "publicado",
       "etiquetas": [
         "shorts",
         "viral",
@@ -646,8 +646,10 @@
       "error": "YouTube llegó a su límite de subidas por hoy (uploadLimitExceeded)."
     }
   ],
-  "ultimaVuelta": "2027-01-01T22:16:50.372Z",
-  "avisos": [],
+  "ultimaVuelta": "2027-01-02T06:11:06.960Z",
+  "avisos": [
+    "Tu PC lleva más de un día sin entregar los videos que faltan. Déjalo prendido un rato para que siga."
+  ],
   "repo": "erickinca1234-png/clipia-auto",
   "destino": {
     "id": "UC8MBrwplqHd8174_j7b8nZQ",
